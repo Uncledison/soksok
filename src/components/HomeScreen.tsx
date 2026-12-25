@@ -1,12 +1,15 @@
 import { STORIES } from '../data/stories';
+import type { CutStatsMap, ProgressMap } from '../lib/storage';
 import { ArrowRight, CheckIcon } from './Icons';
 
 interface Props {
   completed: string[];
+  progress: ProgressMap;
+  stats: CutStatsMap;
   onOpen: (storyIndex: number) => void;
 }
 
-export default function HomeScreen({ completed, onOpen }: Props) {
+export default function HomeScreen({ completed, progress, stats, onOpen }: Props) {
   const doneCount = STORIES.filter((s) => completed.includes(s.id)).length;
 
   return (
@@ -24,7 +27,7 @@ export default function HomeScreen({ completed, onOpen }: Props) {
               const done = completed.includes(s.id);
               return (
                 <span key={s.id} className={`stamp-dot ${done ? 'done' : ''}`}>
-                  {done ? <CheckIcon size={10} strokeWidth={4} /> : null}
+                  {done ? <CheckIcon size={9} strokeWidth={4} /> : null}
                 </span>
               );
             })}
@@ -39,21 +42,28 @@ export default function HomeScreen({ completed, onOpen }: Props) {
       <ul className="story-list">
         {STORIES.map((story, i) => {
           const done = completed.includes(story.id);
+          const saved = progress[story.id];
+          const inProgress = !done && typeof saved === 'number' && saved > 0;
+          const stat = stats[story.id];
+          const best = stat && stat.bestAccuracy > 0 ? stat.bestAccuracy : null;
           return (
             <li key={story.id}>
               <button
                 type="button"
-                className={`story-card ${done ? 'done' : ''}`}
+                className={`story-card ${done ? 'done' : ''} ${inProgress ? 'in-progress' : ''}`}
                 onClick={() => onOpen(i)}
-                aria-label={`DAY ${story.day} ${story.title} ${done ? '다시 읽기' : '읽으러 가기'}`}
+                aria-label={`DAY ${story.day} ${story.title} ${
+                  done ? '다시 읽기' : inProgress ? '이어 읽기' : '읽으러 가기'
+                }`}
               >
                 <div className="story-thumb">
-                  <img src={story.image} alt="" draggable={false} />
+                  <img src={story.image} alt="" loading="lazy" draggable={false} />
                   {done && (
                     <span className="thumb-check" aria-hidden="true">
-                      <CheckIcon size={14} strokeWidth={3.6} />
+                      <CheckIcon size={12} strokeWidth={3.6} />
                     </span>
                   )}
+                  {inProgress && <span className="thumb-resume">읽는 중</span>}
                 </div>
                 <div className="story-info">
                   <span className="day-chip">
@@ -61,10 +71,22 @@ export default function HomeScreen({ completed, onOpen }: Props) {
                   </span>
                   <strong className="story-name">{story.title}</strong>
                   <span className="story-desc">{story.subtitle}</span>
-                  <span className="story-cta">
-                    {done ? '다시 읽기' : '읽으러 가기'}
-                    <ArrowRight />
-                  </span>
+                  <div className="story-meta">
+                    {best != null && (
+                      <span className="accuracy-badge" title="직접 끊기 최고 정답률">
+                        정확도 {best}%
+                      </span>
+                    )}
+                    {inProgress && (
+                      <span className="resume-chip">
+                        {saved + 1} / {story.sentences.length}문장
+                      </span>
+                    )}
+                    <span className="story-cta">
+                      {done ? '다시 읽기' : inProgress ? '이어 읽기' : '읽으러 가기'}
+                      <ArrowRight />
+                    </span>
+                  </div>
                 </div>
               </button>
             </li>

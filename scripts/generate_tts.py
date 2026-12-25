@@ -13,6 +13,7 @@ WordBoundary 이벤트로 각 덩어리(chunk)의 읽는 구간 [startMs, endMs]
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import re
 import subprocess
@@ -26,8 +27,26 @@ STORIES_TS = ROOT / "src" / "data" / "stories.ts"
 OUT_AUDIO = ROOT / "public" / "audio"
 OUT_JSON = OUT_AUDIO / "timings.json"
 OUT_TS = ROOT / "src" / "data" / "audioTimings.ts"
+# 텍스트·덩어리·음성이 그대로면 다시 합성하지 않는다 (문장별 캐시)
+CACHE_FILE = ROOT / "scripts" / ".tts_cache.json"
 
 VOICE = "ko-KR-HyunsuNeural"
+
+
+def load_cache(path: Path = CACHE_FILE) -> dict[str, Any]:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001 - 캐시가 없거나 깨졌으면 새로 시작
+        return {}
+
+
+def save_cache(cache: dict[str, Any], path: Path = CACHE_FILE) -> None:
+    path.write_text(json.dumps(cache, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def cache_key(text: str, chunks: list[str]) -> str:
+    raw = f"{VOICE}|{text}|{json.dumps(chunks, ensure_ascii=False)}"
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()
 
 
 def balanced_slice(text: str, start: int, open_ch: str, close_ch: str) -> str:
@@ -63,7 +82,7 @@ def parse_stories() -> list[dict[str, Any]]:
         sentences: list[list[str]] = []
         p = 0
         while True:
-            sm = re.search(r"\bs\(", sent_arr[p:])
+            sm = re.search(r"\b(?:scene|s)\(", sent_arr[p:])
             if not sm:
                 break
             open_paren = p + sm.end() - 1
@@ -215,35 +234,7 @@ def align_chunks(chunks: list[str], events: list[dict[str, Any]], duration_ms: i
     return spans, f"WordBoundary(unmatched={unmatched})"
 
 
-def main() -> None:
-    stories = parse_stories()
-    timings: dict[str, Any] = {}
-    total_bytes = 0
-    total_ms = 0
-    count = 0
-    for story in stories:
-        sid = story["id"]
-        timings[sid] = {}
-        for idx, chunks in enumerate(story["sentences"]):
-            text = " ".join(chunks)
-            mp3 = OUT_AUDIO / sid / f"s{idx}.mp3"
-            events = synth_sentence(text, mp3)
-            dur = ffprobe_duration_ms(mp3)
-            spans, method = align_chunks(chunks, events, dur)
-            timings[sid][f"s{idx}"] = {
-                "durationMs": dur,
-                "chunks": spans,
-                "method": method,
-            }
-            size = mp3.stat().st_size
-            total_bytes += size
-            total_ms += dur
-            count += 1
-            print(f"[{sid}] s{idx}: {size} bytes, {dur} ms, {method}, spans={spans}, events={len(events)}")
-            import time
-
-            time.sleep(0.7)
-
+def write_final(timings: dict[str, Any]) -> None:
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(timings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     ts = (
@@ -253,7 +244,120 @@ def main() -> None:
         f"export const AUDIO_TIMINGS: AudioTimings = {json.dumps(timings, ensure_ascii=False, indent=2)};\n"
     )
     OUT_TS.write_text(ts, encoding="utf-8")
-    print(f"TOTAL: {count} mp3, {total_bytes} bytes ({total_bytes/1024/1024:.2f} MB), {total_ms} ms")
+
+
+def merge_partials() -> None:
+    """--only 로 나눠 실행한 조각 타이밍들을 stories 순서대로 합쳐 최종 파일로 저장."""
+    partial_dir = OUT_AUDIO / ".partial"
+    merged: dict[str, Any] = {}
+    for f in sorted(partial_dir.glob("*.json")):
+        merged.update(json.loads(f.read_text(encoding="utf-8")))
+    order = [s["id"] for s in parse_stories()]
+    timings = {sid: merged[sid] for sid in order if sid in merged}
+    missing = [sid for sid in order if sid not in timings]
+    if missing:
+        raise SystemExit(f"missing partial timings: {missing}")
+    write_final(timings)
+    # 조각 캐시들을 하나로 합친다
+    full_cache: dict[str, Any] = {}
+    for cf in sorted((ROOT / "scripts").glob(".tts_cache_*.json")):
+        full_cache.update(load_cache(cf))
+    if full_cache:
+        save_cache(full_cache)
+    print(f"MERGED {len(timings)} stories: {order}")
+
+
+def main() -> None:
+    import sys
+
+    args = sys.argv[1:]
+    only: set[str] | None = None
+    partial = False
+    cache_path: Path = CACHE_FILE
+    i = 0
+    while i < len(args):
+        if args[i] == "--only" and i + 1 < len(args):
+            only = set(args[i + 1].split(","))
+            i += 2
+        elif args[i] == "--cache" and i + 1 < len(args):
+            cache_path = Path(args[i + 1])
+            i += 2
+        elif args[i] == "--partial":
+            partial = True
+            i += 1
+        elif args[i] == "--merge":
+            merge_partials()
+            return
+        else:
+            i += 1
+
+    all_stories = parse_stories()
+    stories = [s for s in all_stories if only is None or s["id"] in only]
+    cache = load_cache(cache_path)
+    timings: dict[str, Any] = {}
+    total_bytes = 0
+    total_ms = 0
+    count = 0
+    cached_count = 0
+    for story in stories:
+        sid = story["id"]
+        timings[sid] = {}
+        for idx, chunks in enumerate(story["sentences"]):
+            text = " ".join(chunks)
+            mp3 = OUT_AUDIO / sid / f"s{idx}.mp3"
+            key = cache_key(text, chunks)
+            entry = cache.get(key)
+            hit = (
+                isinstance(entry, dict)
+                and mp3.exists()
+                and mp3.stat().st_size > 0
+                and mp3.stat().st_size == entry.get("bytes")
+                and isinstance(entry.get("chunks"), list)
+            )
+            if hit:
+                dur = int(entry["durationMs"])
+                spans = entry["chunks"]
+                method = str(entry.get("method", "cache"))
+                size = mp3.stat().st_size
+                cached_count += 1
+                print(f"[{sid}] s{idx}: CACHE {size} bytes, {dur} ms, {method}")
+            else:
+                events = synth_sentence(text, mp3)
+                dur = ffprobe_duration_ms(mp3)
+                spans, method = align_chunks(chunks, events, dur)
+                size = mp3.stat().st_size
+                cache[key] = {
+                    "durationMs": dur,
+                    "chunks": spans,
+                    "method": method,
+                    "bytes": size,
+                }
+                save_cache(cache, cache_path)
+                print(f"[{sid}] s{idx}: {size} bytes, {dur} ms, {method}, spans={spans}, events={len(events)}", flush=True)
+                import time
+
+                time.sleep(0.7)
+            timings[sid][f"s{idx}"] = {
+                "durationMs": dur,
+                "chunks": spans,
+                "method": method,
+            }
+            total_bytes += size
+            total_ms += dur
+            count += 1
+
+    if partial:
+        pd = OUT_AUDIO / ".partial"
+        pd.mkdir(parents=True, exist_ok=True)
+        name = "_".join(s["id"] for s in stories)
+        (pd / f"{name}.json").write_text(json.dumps(timings, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    else:
+        write_final(timings)
+    print(
+        f"TOTAL: {count} mp3 (cached {cached_count}, new {count - cached_count}), "
+        f"{total_bytes} bytes ({total_bytes/1024/1024:.2f} MB), {total_ms} ms",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

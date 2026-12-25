@@ -1,12 +1,13 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { ROLE_META, ROLE_ORDER, chunkTexts, tokenizeForCut } from '../data/stories';
+import { ROLE_META, ROLE_ORDER, chunkTexts, sceneAt, tokenizeForCut } from '../data/stories';
 import type { Sentence, Story } from '../data/stories';
 import { AUDIO_TIMINGS } from '../data/audioTimings';
 import { speakChunks, speakSentenceFallback, stopSpeaking } from '../lib/speech';
 import { playOops, playPop, playSuccess } from '../lib/sound';
+import type { StoryCutStat } from '../lib/storage';
 import TopBar from './TopBar';
-import { PlayIcon, StopIcon } from './Icons';
+import { CheckIcon, PlayIcon, StopIcon } from './Icons';
 
 export type ReadMode = 'color' | 'cut' | 'plain';
 
@@ -17,6 +18,7 @@ interface Props {
   onBack: () => void;
   onQuiz: () => void;
   burstConfetti: () => void;
+  onCutStat: (storyId: string, updater: (prev: StoryCutStat) => StoryCutStat) => void;
 }
 
 const MODES: { key: ReadMode; label: string }[] = [
@@ -29,6 +31,29 @@ const SLOW_RATE = 0.78;
 const NORMAL_RATE = 1.0;
 const AUTO_GAP_MS = 450;
 const WRONG_HINT = '여기는 붙여서 읽어요! 다시 한 번';
+
+/* ---------- 잠자리 슬립 타이머 ---------- */
+
+type SleepOption = 'off' | 10 | 20 | 30 | 'end';
+
+const SLEEP_OPTIONS: { key: SleepOption; label: string }[] = [
+  { key: 'off', label: '꺼짐' },
+  { key: 10, label: '10분' },
+  { key: 20, label: '20분' },
+  { key: 30, label: '30분' },
+  { key: 'end', label: '이 이야기 끝나면' },
+];
+
+/** 타이머 종료 전 볼륨 페이드아웃 구간 (ms) */
+const SLEEP_FADE_MS = 5000;
+const SLEEP_TICK_MS = 200;
+
+function formatRemain(ms: number): string {
+  const total = Math.max(0, Math.ceil(ms / 1000));
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
 
 function configureAudio(a: HTMLAudioElement, rate: number) {
   const media = a as HTMLAudioElement & {
@@ -48,6 +73,12 @@ function configureAudio(a: HTMLAudioElement, rate: number) {
   }
 }
 
+interface SceneLayer {
+  id: number;
+  src: string;
+  label: string;
+}
+
 export default function ReadingScreen({
   story,
   sentenceIdx,
@@ -55,6 +86,7 @@ export default function ReadingScreen({
   onBack,
   onQuiz,
   burstConfetti,
+  onCutStat,
 }: Props) {
   const [mode, setMode] = useState<ReadMode>('color');
   const [activeChunk, setActiveChunk] = useState(0);
@@ -68,6 +100,19 @@ export default function ReadingScreen({
   const [wrongSlot, setWrongSlot] = useState<number | null>(null);
   const [hint, setHint] = useState('');
   const [cutSuccess, setCutSuccess] = useState(false);
+
+  // 잠자리 슬립 타이머 상태
+  const [sleepOption, setSleepOption] = useState<SleepOption>('off');
+  const [sleepRemainMs, setSleepRemainMs] = useState<number | null>(null);
+  const [timerOpen, setTimerOpen] = useState(false);
+  const [toast, setToast] = useState('');
+
+  // 장면 삽화 크로스페이드 레이어 (이전 장면 위에 새 장면이 부드럽게 올라온다)
+  const [sceneLayers, setSceneLayers] = useState<SceneLayer[]>(() => {
+    const first = sceneAt(story, sentenceIdx);
+    return [{ id: 0, src: first.image, label: first.label }];
+  });
+  const sceneIdRef = useRef(1);
 
   const timers = useRef<number[]>([]);
   const addTimer = (id: number) => timers.current.push(id);
@@ -83,6 +128,17 @@ export default function ReadingScreen({
   const wrongSlotTimerRef = useRef<number | null>(null);
   const hintTimerRef = useRef<number | null>(null);
   const cardShakeTimerRef = useRef<number | null>(null);
+  const preloadRef = useRef<HTMLAudioElement | null>(null);
+
+  // 슬립 타이머 ref
+  const sleepRef = useRef<SleepOption>('off');
+  const deadlineRef = useRef<number | null>(null);
+  const sleepTickRef = useRef<number | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  // 직접 끊기 정답률 집계 ref
+  const tappedSlotsRef = useRef<Set<number>>(new Set());
+  const wrongTapsRef = useRef(0);
 
   const modeRef = useRef(mode);
   modeRef.current = mode;
@@ -97,9 +153,30 @@ export default function ReadingScreen({
   const nextSentence = story.sentences[sentenceIdx + 1];
   const isLast = sentenceIdx === story.sentences.length - 1;
   const totalSentences = story.sentences.length;
+  const scene = useMemo(() => sceneAt(story, sentenceIdx), [story, sentenceIdx]);
 
   const texts = useMemo(() => chunkTexts(sentence), [sentence]);
   const { tokens, boundaries, total } = useMemo(() => tokenizeForCut(sentence), [sentence]);
+
+  /* ---------- 장면 전환 → 레이어 크로스페이드 ---------- */
+  useEffect(() => {
+    setSceneLayers((layers) => {
+      const top = layers[layers.length - 1];
+      if (top && top.src === scene.image && top.label === scene.label) return layers;
+      const id = sceneIdRef.current++;
+      return [...layers.slice(-1), { id, src: scene.image, label: scene.label }];
+    });
+  }, [scene.image, scene.label]);
+
+  /* ---------- 토스트 ---------- */
+  const showToast = useCallback((msg: string) => {
+    setToast(msg);
+    if (toastTimerRef.current != null) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast('');
+      toastTimerRef.current = null;
+    }, 3600);
+  }, []);
 
   const clearWrongEffects = useCallback(() => {
     if (wrongSlotTimerRef.current) {
@@ -122,6 +199,8 @@ export default function ReadingScreen({
   const resetCut = useCallback(() => {
     setFoundCuts(new Set());
     setCutSuccess(false);
+    tappedSlotsRef.current = new Set();
+    wrongTapsRef.current = 0;
     clearWrongEffects();
   }, [clearWrongEffects]);
 
@@ -129,6 +208,16 @@ export default function ReadingScreen({
     if (rafRef.current != null) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
+    }
+  }, []);
+
+  const restoreVolume = useCallback(() => {
+    const a = audioRef.current;
+    if (!a) return;
+    try {
+      a.volume = 1;
+    } catch {
+      /* ignore */
     }
   }, []);
 
@@ -211,10 +300,17 @@ export default function ReadingScreen({
     setSpeaking(false);
     if (last && m !== 'cut') {
       setAllDone(true);
+      // '이 이야기 끝나면' 타이머: 마지막 문장이 끝나면 여기서 멈추고 안내
+      if (sleepRef.current === 'end') {
+        sleepRef.current = 'off';
+        setSleepOption('off');
+        setSleepRemainMs(null);
+        showToast('이야기가 끝났어요. 잘 자요!');
+      }
     }
     activeChunkRef.current = 0;
     setActiveChunk(0);
-  }, [cancelRaf, onSentenceChange, story.sentences.length]);
+  }, [cancelRaf, onSentenceChange, showToast, story.sentences.length]);
 
   const runSpeechFallback = useCallback(
     (my: number) => {
@@ -365,6 +461,17 @@ export default function ReadingScreen({
     [cancelRaf, scheduleProgress, sentenceIdx, stopPlayback, story.id, texts],
   );
 
+  /** 이전/다음 문장으로 이동 (잠금화면 컨트롤에서도 사용) */
+  const jumpSentence = useCallback(
+    (idx: number) => {
+      if (idx < 0 || idx >= story.sentences.length) return;
+      stopPlayback();
+      continueAutoRef.current = true;
+      onSentenceChange(idx);
+    },
+    [onSentenceChange, stopPlayback, story.sentences.length],
+  );
+
   // 문장이 바뀌면 낭독을 멈추고 상태를 초기화한 뒤, 자동 이어듣기면 새 문장을 바로 재생한다.
   useEffect(() => {
     stopPlayback();
@@ -390,6 +497,8 @@ export default function ReadingScreen({
       stopPlayback();
       clearWrongEffects();
       timers.current.forEach((id) => window.clearTimeout(id));
+      if (sleepTickRef.current != null) window.clearInterval(sleepTickRef.current);
+      if (toastTimerRef.current != null) window.clearTimeout(toastTimerRef.current);
     };
   }, [clearWrongEffects, stopPlayback]);
 
@@ -408,6 +517,140 @@ export default function ReadingScreen({
       setSpeaking(false);
     }
   }, [autoPlay]);
+
+  /* ---------- 다음 문장 MP3 미리 불러오기 (연속 듣기 ON) ---------- */
+  useEffect(() => {
+    const nextIdx = sentenceIdx + 1;
+    if (mode === 'cut' || !autoPlay || nextIdx >= story.sentences.length) return;
+    if (!AUDIO_TIMINGS[story.id]?.[`s${nextIdx}`]) return;
+    let pre: HTMLAudioElement | null = null;
+    try {
+      pre = new Audio();
+      pre.preload = 'auto';
+      pre.src = `/audio/${story.id}/s${nextIdx}.mp3`;
+      pre.load();
+      preloadRef.current = pre;
+    } catch {
+      pre = null;
+    }
+    return () => {
+      if (preloadRef.current === pre) preloadRef.current = null;
+    };
+  }, [autoPlay, mode, sentenceIdx, story.id, story.sentences.length]);
+
+  /* ---------- 잠금화면 · 알림 컨트롤 (Media Session API) ---------- */
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+    try {
+      const art = new URL(scene.image, window.location.href).href;
+      if (typeof MediaMetadata !== 'undefined') {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: story.title,
+          artist: '쏙쏙 · 현수 선생님',
+          album: `DAY ${story.day} · ${story.category}`,
+          artwork: [{ src: art, sizes: '960x540', type: 'image/webp' }],
+        });
+      }
+    } catch {
+      /* ignore */
+    }
+  }, [story, scene.image]);
+
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+    const ms = navigator.mediaSession;
+    const set = (action: MediaSessionAction, handler: MediaSessionActionHandler | null) => {
+      try {
+        ms.setActionHandler(action, handler);
+      } catch {
+        /* ignore */
+      }
+    };
+    set('play', () => playFull());
+    set('pause', () => {
+      stopPlayback();
+      setSpeaking(false);
+    });
+    set('previoustrack', () => jumpSentence(sentenceIdxRef.current - 1));
+    set('nexttrack', () => jumpSentence(sentenceIdxRef.current + 1));
+    return () => {
+      set('play', null);
+      set('pause', null);
+      set('previoustrack', null);
+      set('nexttrack', null);
+    };
+  }, [jumpSentence, playFull, stopPlayback]);
+
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.playbackState = speaking ? 'playing' : 'paused';
+    } catch {
+      /* ignore */
+    }
+  }, [speaking]);
+
+  /* ---------- 잠자리 슬립 타이머 ---------- */
+  const stopSleepTick = useCallback(() => {
+    if (sleepTickRef.current != null) {
+      window.clearInterval(sleepTickRef.current);
+      sleepTickRef.current = null;
+    }
+  }, []);
+
+  const finishSleepTimer = useCallback(() => {
+    stopSleepTick();
+    deadlineRef.current = null;
+    sleepRef.current = 'off';
+    setSleepOption('off');
+    setSleepRemainMs(null);
+    stopPlayback();
+    setSpeaking(false);
+    restoreVolume();
+    showToast('잘 자요! 타이머가 끝났어요');
+  }, [restoreVolume, showToast, stopPlayback, stopSleepTick]);
+
+  const chooseSleep = useCallback(
+    (option: SleepOption) => {
+      setTimerOpen(false);
+      stopSleepTick();
+      deadlineRef.current = null;
+      sleepRef.current = option;
+      setSleepOption(option);
+      restoreVolume();
+      if (option === 'off') {
+        setSleepRemainMs(null);
+        return;
+      }
+      if (option === 'end') {
+        setSleepRemainMs(null);
+        return;
+      }
+      const ms = option * 60_000;
+      deadlineRef.current = Date.now() + ms;
+      setSleepRemainMs(ms);
+      sleepTickRef.current = window.setInterval(() => {
+        const deadline = deadlineRef.current;
+        if (deadline == null) return;
+        const remain = deadline - Date.now();
+        if (remain <= 0) {
+          finishSleepTimer();
+          return;
+        }
+        setSleepRemainMs(remain);
+        const a = audioRef.current;
+        if (remain <= SLEEP_FADE_MS && a) {
+          // 종료 5초 전부터 볼륨을 1.0 → 0.0 으로 부드럽게 줄인다
+          try {
+            a.volume = Math.max(0, Math.min(1, remain / SLEEP_FADE_MS));
+          } catch {
+            /* ignore */
+          }
+        }
+      }, SLEEP_TICK_MS);
+    },
+    [finishSleepTimer, restoreVolume, stopSleepTick],
+  );
 
   const switchMode = (next: ReadMode) => {
     if (next === mode) return;
@@ -463,17 +706,39 @@ export default function ReadingScreen({
     if (boundaries[i]) {
       playPop();
       clearWrongEffects();
+      const firstTry = !tappedSlotsRef.current.has(i);
+      tappedSlotsRef.current.add(i);
       const nextFound = new Set(foundCuts);
       nextFound.add(i);
       setFoundCuts(nextFound);
       setHint('');
+      // 정답률 집계: 시도 횟수 · 맞힌 횟수 · 첫 시도 정답
+      onCutStat(story.id, (st) => ({
+        ...st,
+        attempts: st.attempts + 1,
+        correct: st.correct + 1,
+        solvedSlots: st.solvedSlots + 1,
+        firstTrySlots: st.firstTrySlots + (firstTry ? 1 : 0),
+      }));
       if (nextFound.size === total) {
         setCutSuccess(true);
+        const wrong = wrongTapsRef.current;
+        const sentenceAccuracy =
+          total + wrong > 0 ? Math.round((total / (total + wrong)) * 100) : 100;
+        onCutStat(story.id, (st) => ({
+          ...st,
+          bestAccuracy: Math.max(st.bestAccuracy, sentenceAccuracy),
+          lastAccuracy: sentenceAccuracy,
+          sentencesSolved: st.sentencesSolved + 1,
+        }));
         addTimer(window.setTimeout(() => playSuccess(), 160));
         burstConfetti();
       }
     } else {
       playOops();
+      tappedSlotsRef.current.add(i);
+      wrongTapsRef.current += 1;
+      onCutStat(story.id, (st) => ({ ...st, attempts: st.attempts + 1 }));
       try {
         navigator.vibrate?.(50);
       } catch {
@@ -551,6 +816,7 @@ export default function ReadingScreen({
 
   const active = sentence.chunks[activeChunk] ?? sentence.chunks[0];
   const activeMeta = ROLE_META[active.role];
+  const sleepActive = sleepOption !== 'off';
 
   return (
     <div className="screen reading-screen">
@@ -563,9 +829,71 @@ export default function ReadingScreen({
       />
 
       <div className="hero">
-        <img src={story.image} alt={story.imageLabel} draggable={false} />
-        <span className="hero-chip">{story.imageLabel}</span>
+        {sceneLayers.map((layer, i) => (
+          <img
+            key={layer.id}
+            className={`hero-layer ${layer.id !== 0 ? 'enter' : ''} ${
+              i === sceneLayers.length - 1 ? 'top' : ''
+            }`}
+            src={layer.src}
+            alt={layer.label}
+            draggable={false}
+          />
+        ))}
+        <span className="hero-chip">{scene.label}</span>
+        <button
+          type="button"
+          className={`sleep-btn ${sleepActive ? 'active' : ''}`}
+          aria-label="잠자리 타이머"
+          aria-haspopup="dialog"
+          aria-expanded={timerOpen}
+          onClick={() => setTimerOpen((v) => !v)}
+        >
+          <span className="sleep-moon" aria-hidden="true">
+            🌙
+          </span>
+          {sleepOption === 'end' ? (
+            <span className="sleep-time">이야기 끝</span>
+          ) : typeof sleepOption === 'number' && sleepRemainMs != null ? (
+            <span className="sleep-time">{formatRemain(sleepRemainMs)}</span>
+          ) : null}
+        </button>
       </div>
+
+      {timerOpen && (
+        <>
+          <button
+            type="button"
+            className="sleep-backdrop"
+            aria-label="타이머 닫기"
+            onClick={() => setTimerOpen(false)}
+          />
+          <div className="sleep-pop" role="dialog" aria-label="잠자리 타이머 선택">
+            <p className="sleep-pop-title">
+              <span aria-hidden="true">🌙</span> 잠자리 타이머
+            </p>
+            <div className="sleep-options" role="radiogroup" aria-label="타이머 시간">
+              {SLEEP_OPTIONS.map((opt) => {
+                const on = sleepOption === opt.key;
+                return (
+                  <button
+                    key={String(opt.key)}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    className={`sleep-opt ${on ? 'on' : ''}`}
+                    onClick={() => chooseSleep(opt.key)}
+                  >
+                    <span>{opt.label}</span>
+                    {on && <CheckIcon size={13} strokeWidth={3.4} />}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="sleep-pop-hint">끝나기 5초 전에 소리가 서서히 작아져요</p>
+          </div>
+        </>
+      )}
 
       <div className="tabs" role="tablist" aria-label="읽기 모드">
         {MODES.map((m) => (
@@ -719,6 +1047,10 @@ export default function ReadingScreen({
         >
           {isLast ? '확인 퀴즈 ›' : '다음 ›'}
         </button>
+      </div>
+
+      <div className={`sleep-toast ${toast ? 'show' : ''}`} role="status" aria-live="polite">
+        {toast || '\u00A0'}
       </div>
     </div>
   );

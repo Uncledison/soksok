@@ -1,10 +1,13 @@
 import { STORIES } from '../data/stories';
 import type { Story } from '../data/stories';
+import { overallAccuracy } from '../lib/storage';
+import type { StoryCutStat } from '../lib/storage';
 import { CheckIcon } from './Icons';
 
 interface Props {
   story: Story;
   completed: string[];
+  cutStat?: StoryCutStat;
   hasNext: boolean;
   onHome: () => void;
   onReread: () => void;
@@ -12,8 +15,10 @@ interface Props {
 }
 
 /** 읽기 + 확인 퀴즈를 모두 마친 뒤의 축하·스탬프 화면 */
-export default function DoneScreen({ story, completed, hasNext, onHome, onReread, onNext }: Props) {
+export default function DoneScreen({ story, completed, cutStat, hasNext, onHome, onReread, onNext }: Props) {
   const doneCount = STORIES.filter((s) => completed.includes(s.id)).length;
+  const accuracy = overallAccuracy(cutStat);
+  const firstTry = cutStat?.firstTrySlots ?? 0;
 
   return (
     <div className="screen done-screen">
@@ -24,7 +29,7 @@ export default function DoneScreen({ story, completed, hasNext, onHome, onReread
 
         <div className="done-stamp" aria-hidden="true">
           <div className="stamp-inner">
-            <CheckIcon size={46} strokeWidth={3} />
+            <CheckIcon size={40} strokeWidth={3} />
             <span className="stamp-day">DAY {story.day}</span>
             <span className="stamp-word">완료</span>
           </div>
@@ -44,7 +49,7 @@ export default function DoneScreen({ story, completed, hasNext, onHome, onReread
               <div key={s.id} className={`mini-stamp ${done ? 'done' : ''}`}>
                 <span className="mini-day">DAY {s.day}</span>
                 {done ? (
-                  <CheckIcon size={18} strokeWidth={3.6} />
+                  <CheckIcon size={14} strokeWidth={3.6} />
                 ) : (
                   <span className="mini-none">·</span>
                 )}
@@ -55,6 +60,14 @@ export default function DoneScreen({ story, completed, hasNext, onHome, onReread
         <p className="done-progress">
           모은 스탬프 {doneCount} / {STORIES.length}
         </p>
+
+        {accuracy != null && (
+          <div className="done-accuracy" aria-label={`끊어 읽기 정확도 ${accuracy}%`}>
+            <span className="done-accuracy-label">끊어 읽기 정확도</span>
+            <b className="done-accuracy-value">{accuracy}%</b>
+            {firstTry > 0 && <span className="done-accuracy-sub">첫 시도 정답 {firstTry}개</span>}
+          </div>
+        )}
       </div>
 
       <div className="done-actions">
