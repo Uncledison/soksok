@@ -1,0 +1,23 @@
+{
+  "name": "soksok",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "쏙쏙(Soksok) — 하루 한 편 끊어 읽기. 초등 문해력 끊어 읽기 웹앱",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
