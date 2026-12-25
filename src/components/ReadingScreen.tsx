@@ -100,6 +100,7 @@ export default function ReadingScreen({
   const [wrongSlot, setWrongSlot] = useState<number | null>(null);
   const [hint, setHint] = useState('');
   const [cutSuccess, setCutSuccess] = useState(false);
+  const [cutAccuracy, setCutAccuracy] = useState<number | null>(null);
 
   // 잠자리 슬립 타이머 상태
   const [sleepOption, setSleepOption] = useState<SleepOption>('off');
@@ -199,6 +200,7 @@ export default function ReadingScreen({
   const resetCut = useCallback(() => {
     setFoundCuts(new Set());
     setCutSuccess(false);
+    setCutAccuracy(null);
     tappedSlotsRef.current = new Set();
     wrongTapsRef.current = 0;
     clearWrongEffects();
@@ -546,7 +548,7 @@ export default function ReadingScreen({
       if (typeof MediaMetadata !== 'undefined') {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: story.title,
-          artist: '쏙쏙 · 현수 선생님',
+          artist: '쏙쏙 · 선히 선생님',
           album: `DAY ${story.day} · ${story.category}`,
           artwork: [{ src: art, sizes: '960x540', type: 'image/webp' }],
         });
@@ -688,6 +690,15 @@ export default function ReadingScreen({
     onBack();
   };
 
+  /** 직접 끊기 중 이전 문장으로 되돌아가기 (직접 끊기 모드는 유지) */
+  const handlePrevSentence = () => {
+    if (sentenceIdx <= 0) return;
+    continueAutoRef.current = false;
+    stopPlayback();
+    setSpeaking(false);
+    onSentenceChange(sentenceIdx - 1);
+  };
+
   const triggerCardWrong = () => {
     const el = cardRef.current;
     if (!el) return;
@@ -725,6 +736,7 @@ export default function ReadingScreen({
         const wrong = wrongTapsRef.current;
         const sentenceAccuracy =
           total + wrong > 0 ? Math.round((total / (total + wrong)) * 100) : 100;
+        setCutAccuracy(sentenceAccuracy);
         onCutStat(story.id, (st) => ({
           ...st,
           bestAccuracy: Math.max(st.bestAccuracy, sentenceAccuracy),
@@ -969,21 +981,42 @@ export default function ReadingScreen({
               ))}
             </p>
 
-            {cutSuccess && (
-              <div className="cut-badge" role="status">
-                <span className="badge-slash">/</span>
-                끊어 읽기 성공!
+            {cutSuccess ? (
+              <div className="cut-success" role="status">
+                <div className="cut-success-head">
+                  <span className="cut-badge">
+                    <span className="badge-slash">/</span>
+                    끊어 읽기 성공!
+                  </span>
+                  {cutAccuracy != null && (
+                    <span className="cut-accuracy">정확도 {cutAccuracy}%</span>
+                  )}
+                </div>
+                <div className="cut-success-actions">
+                  {sentenceIdx > 0 && (
+                    <button
+                      type="button"
+                      className="cut-prev-btn"
+                      onClick={handlePrevSentence}
+                    >
+                      ‹ 이전
+                    </button>
+                  )}
+                  <button type="button" className="cut-next-btn" onClick={handleNext}>
+                    {isLast ? '확인 퀴즈 ›' : '다음 문장 ›'}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className={`now-pill cut-count ${hint ? 'has-hint' : ''}`}>
+                <span className={`cut-hint ${hint ? 'show' : ''}`}>{hint}</span>
+                {!hint && (
+                  <span>
+                    찾은 곳 <b>{foundCuts.size}</b> <span className="count-slash">/</span> {total}
+                  </span>
+                )}
               </div>
             )}
-
-            <div className={`now-pill cut-count ${hint ? 'has-hint' : ''}`}>
-              <span className={`cut-hint ${hint ? 'show' : ''}`}>{hint}</span>
-              {!hint && (
-                <span>
-                  찾은 곳 <b>{foundCuts.size}</b> <span className="count-slash">/</span> {total}
-                </span>
-              )}
-            </div>
           </div>
         ) : (
           <>
@@ -1042,7 +1075,7 @@ export default function ReadingScreen({
         </button>
         <button
           type="button"
-          className={`ctrl next ${allDone ? 'emphasized' : ''}`}
+          className={`ctrl next ${allDone || cutSuccess ? 'emphasized' : ''}`}
           onClick={handleNext}
         >
           {isLast ? '확인 퀴즈 ›' : '다음 ›'}

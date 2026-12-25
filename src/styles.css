@@ -1096,6 +1096,107 @@ img {
   opacity: 1;
 }
 
+/* ----- 직접 끊기 성공 + 다음 행동 바 ----- */
+
+.cut-success {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--green-soft);
+  border: 1.5px solid #b4e2c7;
+  animation: pop-in 0.32s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.cut-success-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cut-success .cut-badge {
+  margin-top: 0;
+  background: #fff;
+  border-color: #a6daba;
+  color: var(--green-text);
+  animation: none;
+}
+
+.cut-accuracy {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--green-text);
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 11px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cut-success-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cut-prev-btn {
+  flex: 0 0 auto;
+  height: 50px;
+  padding: 0 14px;
+  border-radius: 15px;
+  border: 1.5px solid #c6e4d4;
+  background: #fff;
+  color: #3f6b54;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+.cut-next-btn {
+  flex: 1;
+  height: 50px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #3dbb78 0%, #2c9a5f 100%);
+  color: #fff;
+  font-size: 16.5px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow:
+    0 8px 16px rgba(44, 154, 95, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  animation: cutNextPulse 0.9s ease-in-out 2;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.15s ease;
+}
+
+.cut-next-btn:active,
+.cut-prev-btn:active {
+  transform: scale(0.97);
+}
+
+@keyframes cutNextPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 16px rgba(44, 154, 95, 0.32),
+      0 0 0 3px rgba(61, 187, 120, 0.22);
+  }
+  50% {
+    box-shadow:
+      0 8px 16px rgba(44, 154, 95, 0.32),
+      0 0 0 7px rgba(61, 187, 120, 0.34);
+  }
+}
+
 /* ----- 하단 컨트롤 ----- */
 
 .controls {

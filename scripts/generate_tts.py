@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""쏙쏙(Soksok) 정적 TTS 생성기 — ko-KR-HyunsuNeural (랄라 한글과 동일한 현수)
+"""쏙쏙(Soksok) 정적 TTS 생성기 — ko-KR-SunHiNeural (선히 · 여성)
 
 `src/data/stories.ts`에서 각 이야기의 문장(덩어리를 공백으로 이은 원문)을 읽어
 `public/audio/{storyId}/s{index}.mp3`를 문장 통째로 자연스럽게 합성하고,
@@ -30,7 +30,7 @@ OUT_TS = ROOT / "src" / "data" / "audioTimings.ts"
 # 텍스트·덩어리·음성이 그대로면 다시 합성하지 않는다 (문장별 캐시)
 CACHE_FILE = ROOT / "scripts" / ".tts_cache.json"
 
-VOICE = "ko-KR-HyunsuNeural"
+VOICE = "ko-KR-SunHiNeural"
 
 
 def load_cache(path: Path = CACHE_FILE) -> dict[str, Any]:
@@ -238,7 +238,7 @@ def write_final(timings: dict[str, Any]) -> None:
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(timings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     ts = (
-        "/** 자동 생성 — scripts/generate_tts.py (ko-KR-HyunsuNeural, WordBoundary) */\n"
+        f"/** 자동 생성 — scripts/generate_tts.py ({VOICE}, WordBoundary) */\n"
         "export type AudioSentenceTiming = { durationMs: number; chunks: [number, number][]; method?: string };\n"
         "export type AudioTimings = Record<string, Record<string, AudioSentenceTiming>>;\n\n"
         f"export const AUDIO_TIMINGS: AudioTimings = {json.dumps(timings, ensure_ascii=False, indent=2)};\n"

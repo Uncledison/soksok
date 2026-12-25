@@ -1,217 +1,825 @@
-/** 자동 생성 — scripts/generate_tts.py (ko-KR-HyunsuNeural, WordBoundary) */
+/** 자동 생성 — scripts/generate_tts.py (ko-KR-SunHiNeural, WordBoundary) */
 export type AudioSentenceTiming = { durationMs: number; chunks: [number, number][]; method?: string };
 export type AudioTimings = Record<string, Record<string, AudioSentenceTiming>>;
 
 export const AUDIO_TIMINGS: AudioTimings = {
   "heungbu-nolbu": {
     "s0": {
-      "durationMs": 4824,
+      "durationMs": 4944,
       "chunks": [
         [
-          50,
-          1224
+          100,
+          1262
         ],
         [
-          1487,
-          3100
+          1425,
+          2700
         ],
         [
-          3100,
-          3674
+          2712,
+          3237
         ],
         [
-          3675,
-          4824
+          3250,
+          4944
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s1": {
-      "durationMs": 5040,
+      "durationMs": 5184,
       "chunks": [
         [
-          50,
-          862
+          100,
+          925
         ],
         [
-          862,
-          1987
+          937,
+          2025
         ],
         [
-          2400,
-          3349
+          2187,
+          3025
         ],
         [
-          3350,
-          5040
+          3037,
+          5184
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s2": {
-      "durationMs": 5136,
+      "durationMs": 5232,
       "chunks": [
         [
-          50,
-          1312
+          100,
+          1300
         ],
         [
-          1575,
-          2412
+          1437,
+          2149
         ],
         [
-          2412,
-          3825
+          2162,
+          3387
         ],
         [
-          3825,
-          5136
+          3400,
+          5232
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s3": {
-      "durationMs": 4872,
+      "durationMs": 5016,
       "chunks": [
         [
-          50,
-          1175
+          100,
+          937
         ],
         [
-          1175,
-          2550
+          950,
+          2412
         ],
         [
-          2550,
-          3212
+          2425,
+          2975
         ],
         [
-          3212,
-          4872
+          2987,
+          5016
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s4": {
-      "durationMs": 4488,
+      "durationMs": 4656,
       "chunks": [
         [
-          50,
-          937
+          100,
+          887
         ],
         [
-          1287,
-          1887
+          1100,
+          1575
         ],
         [
-          1887,
-          3150
+          1587,
+          2774
         ],
         [
-          3150,
-          4488
+          2787,
+          4656
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s5": {
-      "durationMs": 3768,
+      "durationMs": 3912,
       "chunks": [
         [
-          50,
-          775
+          100,
+          650
         ],
         [
-          775,
-          1862
+          662,
+          1649
         ],
         [
-          1862,
-          3768
+          1662,
+          3912
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s6": {
-      "durationMs": 5352,
+      "durationMs": 5616,
       "chunks": [
         [
-          50,
-          1062
+          100,
+          999
         ],
         [
-          1325,
-          2512
+          1162,
+          2237
         ],
         [
-          2512,
-          3499
+          2250,
+          3262
         ],
         [
-          3500,
-          5352
+          3275,
+          5616
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s7": {
-      "durationMs": 3744,
+      "durationMs": 4152,
       "chunks": [
         [
-          50,
-          725
+          100,
+          662
         ],
         [
-          725,
-          2062
+          675,
+          2075
         ],
         [
-          2062,
-          3744
+          2087,
+          4152
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s8": {
-      "durationMs": 5472,
+      "durationMs": 5424,
       "chunks": [
         [
-          50,
-          1112
+          100,
+          887
         ],
         [
-          1112,
-          2487
+          900,
+          2112
         ],
         [
-          2487,
-          3724
+          2125,
+          3300
         ],
         [
-          3725,
-          5472
+          3312,
+          5424
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s9": {
-      "durationMs": 5352,
+      "durationMs": 5232,
       "chunks": [
         [
-          50,
+          100,
+          1174
+        ],
+        [
+          1187,
+          2362
+        ],
+        [
+          2375,
+          3400
+        ],
+        [
+          3412,
+          5232
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s10": {
+      "durationMs": 4344,
+      "chunks": [
+        [
+          100,
+          962
+        ],
+        [
+          1137,
+          2074
+        ],
+        [
+          2087,
+          2562
+        ],
+        [
+          2575,
+          4344
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s11": {
+      "durationMs": 4632,
+      "chunks": [
+        [
+          100,
+          662
+        ],
+        [
+          675,
+          1999
+        ],
+        [
+          2012,
+          2674
+        ],
+        [
+          2687,
+          4632
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s12": {
+      "durationMs": 5640,
+      "chunks": [
+        [
+          100,
           1425
         ],
         [
-          1425,
-          2749
+          1437,
+          2637
         ],
         [
-          2750,
-          3862
+          2650,
+          3237
         ],
         [
-          3862,
-          5352
+          3250,
+          5640
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s13": {
+      "durationMs": 4416,
+      "chunks": [
+        [
+          100,
+          937
+        ],
+        [
+          950,
+          1662
+        ],
+        [
+          1912,
+          2825
+        ],
+        [
+          2837,
+          4416
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    }
+  },
+  "sun-and-moon": {
+    "s0": {
+      "durationMs": 5184,
+      "chunks": [
+        [
+          100,
+          1212
+        ],
+        [
+          1437,
+          2874
+        ],
+        [
+          2887,
+          3462
+        ],
+        [
+          3475,
+          5184
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s1": {
+      "durationMs": 4608,
+      "chunks": [
+        [
+          100,
+          762
+        ],
+        [
+          937,
+          1487
+        ],
+        [
+          1500,
+          2537
+        ],
+        [
+          2550,
+          4608
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s2": {
+      "durationMs": 4152,
+      "chunks": [
+        [
+          100,
+          1050
+        ],
+        [
+          1362,
+          1849
+        ],
+        [
+          1862,
+          2437
+        ],
+        [
+          2450,
+          4152
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s3": {
+      "durationMs": 5232,
+      "chunks": [
+        [
+          100,
+          862
+        ],
+        [
+          1150,
+          2112
+        ],
+        [
+          2125,
+          3062
+        ],
+        [
+          3075,
+          5232
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s4": {
+      "durationMs": 4080,
+      "chunks": [
+        [
+          100,
+          612
+        ],
+        [
+          625,
+          1337
+        ],
+        [
+          1350,
+          2274
+        ],
+        [
+          2287,
+          4080
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s5": {
+      "durationMs": 4800,
+      "chunks": [
+        [
+          100,
+          687
+        ],
+        [
+          700,
+          1675
+        ],
+        [
+          1687,
+          2912
+        ],
+        [
+          2925,
+          4800
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s6": {
+      "durationMs": 3576,
+      "chunks": [
+        [
+          100,
+          600
+        ],
+        [
+          612,
+          1349
+        ],
+        [
+          1362,
+          3576
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s7": {
+      "durationMs": 4200,
+      "chunks": [
+        [
+          100,
+          662
+        ],
+        [
+          837,
+          1374
+        ],
+        [
+          1387,
+          2387
+        ],
+        [
+          2400,
+          4200
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s8": {
+      "durationMs": 3720,
+      "chunks": [
+        [
+          100,
+          625
+        ],
+        [
+          637,
+          1512
+        ],
+        [
+          1525,
+          1912
+        ],
+        [
+          1925,
+          3720
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s9": {
+      "durationMs": 3480,
+      "chunks": [
+        [
+          100,
+          612
+        ],
+        [
+          625,
+          1424
+        ],
+        [
+          1437,
+          3480
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s10": {
+      "durationMs": 4296,
+      "chunks": [
+        [
+          100,
+          600
+        ],
+        [
+          612,
+          2000
+        ],
+        [
+          2012,
+          2499
+        ],
+        [
+          2512,
+          4296
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s11": {
+      "durationMs": 4056,
+      "chunks": [
+        [
+          100,
+          700
+        ],
+        [
+          712,
+          1749
+        ],
+        [
+          1762,
+          4056
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s12": {
+      "durationMs": 5088,
+      "chunks": [
+        [
+          100,
+          1262
+        ],
+        [
+          1275,
+          2162
+        ],
+        [
+          2175,
+          2800
+        ],
+        [
+          2812,
+          5088
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s13": {
+      "durationMs": 4536,
+      "chunks": [
+        [
+          100,
+          1237
+        ],
+        [
+          1250,
+          1787
+        ],
+        [
+          1800,
+          2612
+        ],
+        [
+          2625,
+          4536
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    }
+  },
+  "hare-and-tortoise": {
+    "s0": {
+      "durationMs": 5112,
+      "chunks": [
+        [
+          100,
+          1362
+        ],
+        [
+          1575,
+          2837
+        ],
+        [
+          2850,
+          3412
+        ],
+        [
+          3425,
+          5112
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s1": {
+      "durationMs": 4752,
+      "chunks": [
+        [
+          100,
+          587
+        ],
+        [
+          600,
+          1812
+        ],
+        [
+          1825,
+          2450
+        ],
+        [
+          2462,
+          4752
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s2": {
+      "durationMs": 4488,
+      "chunks": [
+        [
+          100,
+          1187
+        ],
+        [
+          1200,
+          1862
+        ],
+        [
+          1875,
+          2837
+        ],
+        [
+          2850,
+          4488
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s3": {
+      "durationMs": 6216,
+      "chunks": [
+        [
+          100,
+          837
+        ],
+        [
+          850,
+          2087
+        ],
+        [
+          2100,
+          3837
+        ],
+        [
+          3850,
+          6216
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s4": {
+      "durationMs": 4992,
+      "chunks": [
+        [
+          100,
+          1524
+        ],
+        [
+          1687,
+          2162
+        ],
+        [
+          2175,
+          2700
+        ],
+        [
+          2712,
+          4992
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s5": {
+      "durationMs": 4320,
+      "chunks": [
+        [
+          100,
+          587
+        ],
+        [
+          600,
+          1512
+        ],
+        [
+          1525,
+          2250
+        ],
+        [
+          2262,
+          4320
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s6": {
+      "durationMs": 4824,
+      "chunks": [
+        [
+          100,
+          800
+        ],
+        [
+          812,
+          1949
+        ],
+        [
+          1962,
+          2750
+        ],
+        [
+          2762,
+          4824
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s7": {
+      "durationMs": 4488,
+      "chunks": [
+        [
+          100,
+          1462
+        ],
+        [
+          1475,
+          2387
+        ],
+        [
+          2400,
+          2912
+        ],
+        [
+          2925,
+          4488
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s8": {
+      "durationMs": 4800,
+      "chunks": [
+        [
+          100,
+          537
+        ],
+        [
+          550,
+          2112
+        ],
+        [
+          2125,
+          2762
+        ],
+        [
+          2775,
+          4800
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s9": {
+      "durationMs": 4368,
+      "chunks": [
+        [
+          100,
+          537
+        ],
+        [
+          550,
+          1100
+        ],
+        [
+          1112,
+          1837
+        ],
+        [
+          1850,
+          4368
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
@@ -220,540 +828,238 @@ export const AUDIO_TIMINGS: AudioTimings = {
       "durationMs": 4200,
       "chunks": [
         [
-          50,
-          912
+          100,
+          1249
         ],
         [
-          1200,
-          2362
+          1262,
+          2000
         ],
         [
-          2362,
-          2899
+          2012,
+          2449
         ],
         [
-          2900,
+          2462,
           4200
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s11": {
-      "durationMs": 4296,
+      "durationMs": 4632,
       "chunks": [
         [
-          50,
-          625
-        ],
-        [
-          625,
-          2112
-        ],
-        [
-          2112,
-          2849
-        ],
-        [
-          2850,
-          4296
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s12": {
-      "durationMs": 5424,
-      "chunks": [
-        [
-          50,
-          1499
-        ],
-        [
-          1500,
-          2650
-        ],
-        [
-          2650,
-          3387
-        ],
-        [
-          3387,
-          5424
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s13": {
-      "durationMs": 4464,
-      "chunks": [
-        [
-          50,
-          912
-        ],
-        [
-          912,
-          1787
-        ],
-        [
-          2275,
-          3312
-        ],
-        [
-          3312,
-          4464
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    }
-  },
-  "sun-and-moon": {
-    "s0": {
-      "durationMs": 4944,
-      "chunks": [
-        [
-          50,
-          1212
-        ],
-        [
-          1550,
-          3187
-        ],
-        [
-          3187,
-          3812
-        ],
-        [
-          3812,
-          4944
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s1": {
-      "durationMs": 4560,
-      "chunks": [
-        [
-          50,
-          812
-        ],
-        [
-          1100,
-          1800
-        ],
-        [
-          1800,
-          2975
-        ],
-        [
-          2975,
-          4560
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s2": {
-      "durationMs": 4128,
-      "chunks": [
-        [
-          50,
-          1062
-        ],
-        [
-          1487,
-          2187
-        ],
-        [
-          2187,
-          2799
-        ],
-        [
-          2800,
-          4128
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s3": {
-      "durationMs": 4800,
-      "chunks": [
-        [
-          50,
-          812
-        ],
-        [
-          1062,
-          2199
-        ],
-        [
-          2200,
-          3162
-        ],
-        [
-          3162,
-          4800
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s4": {
-      "durationMs": 3984,
-      "chunks": [
-        [
-          50,
-          787
-        ],
-        [
-          787,
-          1574
-        ],
-        [
-          1575,
-          2562
-        ],
-        [
-          2562,
-          3984
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s5": {
-      "durationMs": 4656,
-      "chunks": [
-        [
-          50,
-          712
-        ],
-        [
-          712,
-          1787
-        ],
-        [
-          1787,
-          3149
-        ],
-        [
-          3150,
-          4656
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s6": {
-      "durationMs": 3528,
-      "chunks": [
-        [
-          50,
-          775
-        ],
-        [
-          775,
-          1699
-        ],
-        [
-          1700,
-          3528
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s7": {
-      "durationMs": 4032,
-      "chunks": [
-        [
-          50,
-          737
-        ],
-        [
-          1025,
-          1687
-        ],
-        [
-          1687,
-          2675
-        ],
-        [
-          2675,
-          4032
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s8": {
-      "durationMs": 3792,
-      "chunks": [
-        [
-          50,
-          812
-        ],
-        [
-          812,
-          1775
-        ],
-        [
-          1775,
-          2262
-        ],
-        [
-          2262,
-          3792
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s9": {
-      "durationMs": 3456,
-      "chunks": [
-        [
-          50,
-          800
-        ],
-        [
-          800,
-          1725
-        ],
-        [
-          1725,
-          3456
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s10": {
-      "durationMs": 4224,
-      "chunks": [
-        [
-          50,
+          100,
           550
         ],
         [
-          550,
-          2237
+          562,
+          1537
         ],
         [
-          2237,
-          2812
+          1550,
+          2574
         ],
         [
-          2812,
-          4224
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s11": {
-      "durationMs": 3840,
-      "chunks": [
-        [
-          50,
-          837
-        ],
-        [
-          837,
-          2012
-        ],
-        [
-          2012,
-          3840
+          2587,
+          4632
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s12": {
-      "durationMs": 4944,
+      "durationMs": 4008,
       "chunks": [
         [
-          50,
-          1400
+          100,
+          537
         ],
         [
-          1400,
-          2499
+          550,
+          1462
         ],
         [
-          2500,
-          3062
+          1475,
+          2212
         ],
         [
-          3062,
-          4944
+          2225,
+          4008
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s13": {
-      "durationMs": 4464,
+      "durationMs": 3768,
       "chunks": [
         [
-          50,
-          1337
+          100,
+          849
         ],
         [
-          1337,
-          2024
+          862,
+          1762
         ],
         [
-          2025,
-          2925
-        ],
-        [
-          2925,
-          4464
+          1775,
+          3768
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     }
   },
-  "hare-and-tortoise": {
+  "fairy-and-woodcutter": {
     "s0": {
-      "durationMs": 4968,
+      "durationMs": 5376,
       "chunks": [
         [
-          50,
-          1387
+          100,
+          1212
         ],
         [
-          1675,
-          3100
+          1425,
+          2725
         ],
         [
-          3100,
-          3712
+          2737,
+          3674
         ],
         [
-          3712,
-          4968
+          3687,
+          5376
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s1": {
-      "durationMs": 4656,
+      "durationMs": 5256,
       "chunks": [
         [
-          50,
-          750
+          100,
+          787
         ],
         [
-          750,
-          2050
+          1100,
+          1712
         ],
         [
-          2050,
-          2725
+          1725,
+          2862
         ],
         [
-          2725,
-          4656
+          2875,
+          5256
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s2": {
-      "durationMs": 4464,
+      "durationMs": 5280,
       "chunks": [
         [
-          50,
-          1387
+          100,
+          775
         ],
         [
-          1387,
-          2162
+          787,
+          1912
         ],
         [
-          2162,
-          3137
+          1925,
+          2837
         ],
         [
-          3137,
-          4464
+          2850,
+          5280
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s3": {
-      "durationMs": 6240,
+      "durationMs": 5184,
       "chunks": [
         [
-          50,
-          937
+          100,
+          737
         ],
         [
-          937,
-          2287
+          750,
+          1874
         ],
         [
-          2287,
-          4425
+          1887,
+          2950
         ],
         [
-          4425,
-          6240
+          2962,
+          5184
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s4": {
-      "durationMs": 4920,
+      "durationMs": 5568,
       "chunks": [
         [
-          50,
-          1537
+          100,
+          1449
         ],
         [
-          1862,
-          2474
+          1462,
+          1862
         ],
         [
-          2475,
-          3162
+          1875,
+          2925
         ],
         [
-          3162,
-          4920
+          2937,
+          5568
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s5": {
-      "durationMs": 4104,
+      "durationMs": 4392,
       "chunks": [
         [
-          50,
-          612
+          100,
+          1125
         ],
         [
-          612,
-          1625
+          1137,
+          2112
         ],
         [
-          1625,
-          2400
+          2125,
+          2575
         ],
         [
-          2400,
-          4104
+          2587,
+          4392
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s6": {
-      "durationMs": 4656,
+      "durationMs": 4416,
       "chunks": [
         [
-          50,
-          875
+          100,
+          774
         ],
         [
-          875,
-          2174
+          900,
+          1412
         ],
         [
-          2175,
-          2999
+          1425,
+          2587
         ],
         [
-          3000,
-          4656
+          2600,
+          4416
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
@@ -762,458 +1068,152 @@ export const AUDIO_TIMINGS: AudioTimings = {
       "durationMs": 4248,
       "chunks": [
         [
-          50,
-          1625
+          100,
+          650
         ],
         [
-          1625,
-          2587
+          662,
+          1312
         ],
         [
-          2587,
-          3062
+          1325,
+          2075
         ],
         [
-          3062,
+          2087,
           4248
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s8": {
-      "durationMs": 4848,
+      "durationMs": 5352,
       "chunks": [
         [
-          50,
-          612
+          100,
+          700
         ],
         [
-          612,
-          2324
-        ],
-        [
-          2325,
-          3112
-        ],
-        [
-          3112,
-          4848
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s9": {
-      "durationMs": 4296,
-      "chunks": [
-        [
-          50,
-          625
-        ],
-        [
-          625,
-          1362
-        ],
-        [
-          1362,
-          2262
-        ],
-        [
-          2262,
-          4296
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s10": {
-      "durationMs": 4320,
-      "chunks": [
-        [
-          50,
-          1437
-        ],
-        [
-          1437,
-          2400
-        ],
-        [
-          2400,
-          2862
-        ],
-        [
-          2862,
-          4320
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s11": {
-      "durationMs": 4584,
-      "chunks": [
-        [
-          50,
-          662
-        ],
-        [
-          662,
-          1887
-        ],
-        [
-          1887,
-          2937
-        ],
-        [
-          2937,
-          4584
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s12": {
-      "durationMs": 4128,
-      "chunks": [
-        [
-          50,
-          687
-        ],
-        [
-          687,
-          1812
-        ],
-        [
-          1812,
-          2699
-        ],
-        [
-          2700,
-          4128
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s13": {
-      "durationMs": 3576,
-      "chunks": [
-        [
-          50,
-          962
-        ],
-        [
-          962,
-          2012
-        ],
-        [
-          2012,
-          3576
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    }
-  },
-  "fairy-and-woodcutter": {
-    "s0": {
-      "durationMs": 5232,
-      "chunks": [
-        [
-          50,
-          1212
-        ],
-        [
-          1562,
-          2974
-        ],
-        [
-          2975,
-          4075
-        ],
-        [
-          4075,
-          5232
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s1": {
-      "durationMs": 5112,
-      "chunks": [
-        [
-          50,
-          787
-        ],
-        [
-          1075,
-          1875
-        ],
-        [
-          1875,
-          3149
-        ],
-        [
-          3150,
-          5112
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s2": {
-      "durationMs": 5112,
-      "chunks": [
-        [
-          50,
-          937
-        ],
-        [
-          937,
-          2087
-        ],
-        [
-          2087,
-          3112
-        ],
-        [
-          3112,
-          5112
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s3": {
-      "durationMs": 4920,
-      "chunks": [
-        [
-          50,
-          862
-        ],
-        [
-          862,
-          1937
-        ],
-        [
-          1937,
-          3149
-        ],
-        [
-          3150,
-          4920
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s4": {
-      "durationMs": 5712,
-      "chunks": [
-        [
-          50,
-          1699
-        ],
-        [
-          1700,
-          2262
-        ],
-        [
-          2262,
-          3400
-        ],
-        [
-          3400,
-          5712
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s5": {
-      "durationMs": 4032,
-      "chunks": [
-        [
-          50,
+          712,
           1325
         ],
         [
-          1325,
-          2162
+          1337,
+          3100
         ],
         [
-          2162,
-          2637
-        ],
-        [
-          2637,
-          4032
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s6": {
-      "durationMs": 4440,
-      "chunks": [
-        [
-          50,
-          812
-        ],
-        [
-          1137,
-          1799
-        ],
-        [
-          1800,
-          3137
-        ],
-        [
-          3137,
-          4440
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s7": {
-      "durationMs": 4320,
-      "chunks": [
-        [
-          50,
-          787
-        ],
-        [
-          787,
-          1500
-        ],
-        [
-          1500,
-          2462
-        ],
-        [
-          2462,
-          4320
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s8": {
-      "durationMs": 5136,
-      "chunks": [
-        [
-          50,
-          875
-        ],
-        [
-          875,
-          1600
-        ],
-        [
-          1600,
-          3237
-        ],
-        [
-          3237,
-          5136
+          3112,
+          5352
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s9": {
-      "durationMs": 5880,
+      "durationMs": 5520,
       "chunks": [
         [
-          50,
-          1462
+          100,
+          1124
         ],
         [
-          1462,
-          2449
+          1137,
+          2025
         ],
         [
-          2450,
-          3787
+          2037,
+          2937
         ],
         [
-          3787,
-          5880
+          2950,
+          5520
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s10": {
-      "durationMs": 3792,
+      "durationMs": 3816,
       "chunks": [
         [
-          50,
-          900
+          100,
+          750
         ],
         [
-          900,
-          1874
+          762,
+          1612
         ],
         [
-          1875,
-          2362
+          1625,
+          2012
         ],
         [
-          2362,
-          3792
+          2025,
+          3816
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s11": {
-      "durationMs": 4344,
+      "durationMs": 4464,
       "chunks": [
         [
-          50,
+          100,
           662
         ],
         [
-          662,
-          1399
+          675,
+          1312
         ],
         [
-          1400,
-          2787
+          1325,
+          2437
         ],
         [
-          2787,
-          4344
+          2450,
+          4464
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s12": {
-      "durationMs": 5640,
+      "durationMs": 5448,
       "chunks": [
         [
-          50,
-          1300
+          100,
+          925
         ],
         [
-          1300,
-          2549
+          937,
+          2137
         ],
         [
-          2550,
-          3637
+          2150,
+          3075
         ],
         [
-          3637,
-          5640
+          3087,
+          5448
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s13": {
-      "durationMs": 5856,
+      "durationMs": 5424,
       "chunks": [
         [
-          50,
-          1187
+          100,
+          962
         ],
         [
-          1187,
-          2424
+          975,
+          2224
         ],
         [
-          2425,
-          3975
+          2237,
+          3362
         ],
         [
-          3975,
-          5856
+          3375,
+          5424
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
@@ -1221,199 +1221,199 @@ export const AUDIO_TIMINGS: AudioTimings = {
   },
   "kongjwi-patjwi": {
     "s0": {
-      "durationMs": 5640,
+      "durationMs": 5856,
       "chunks": [
         [
-          50,
-          1224
+          100,
+          1174
         ],
         [
-          1500,
-          2837
+          1387,
+          2624
         ],
         [
-          2837,
-          4187
+          2637,
+          3825
         ],
         [
-          4187,
-          5640
+          3837,
+          5856
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s1": {
-      "durationMs": 3840,
-      "chunks": [
-        [
-          50,
-          1012
-        ],
-        [
-          1012,
-          1962
-        ],
-        [
-          1962,
-          2600
-        ],
-        [
-          2600,
-          3840
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s2": {
-      "durationMs": 4536,
-      "chunks": [
-        [
-          50,
-          787
-        ],
-        [
-          1087,
-          2012
-        ],
-        [
-          2012,
-          3025
-        ],
-        [
-          3025,
-          4536
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s3": {
-      "durationMs": 5112,
-      "chunks": [
-        [
-          50,
-          687
-        ],
-        [
-          987,
-          2024
-        ],
-        [
-          2025,
-          3049
-        ],
-        [
-          3050,
-          5112
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s4": {
-      "durationMs": 4776,
-      "chunks": [
-        [
-          50,
-          650
-        ],
-        [
-          650,
-          1962
-        ],
-        [
-          1962,
-          2762
-        ],
-        [
-          2762,
-          4776
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s5": {
-      "durationMs": 5112,
-      "chunks": [
-        [
-          50,
-          1300
-        ],
-        [
-          1587,
-          2462
-        ],
-        [
-          2462,
-          3524
-        ],
-        [
-          3525,
-          5112
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s6": {
       "durationMs": 3984,
       "chunks": [
         [
-          50,
-          587
+          100,
+          875
         ],
         [
-          587,
-          1424
+          887,
+          1699
         ],
         [
-          1425,
-          2425
+          1712,
+          2300
         ],
         [
-          2425,
+          2312,
           3984
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
-    "s7": {
-      "durationMs": 5520,
+    "s2": {
+      "durationMs": 4560,
       "chunks": [
         [
-          50,
+          100,
+          762
+        ],
+        [
+          900,
+          1637
+        ],
+        [
+          1650,
+          2512
+        ],
+        [
+          2525,
+          4560
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s3": {
+      "durationMs": 5280,
+      "chunks": [
+        [
+          100,
+          650
+        ],
+        [
+          887,
+          1849
+        ],
+        [
+          1862,
+          2712
+        ],
+        [
+          2725,
+          5280
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s4": {
+      "durationMs": 4896,
+      "chunks": [
+        [
+          100,
+          575
+        ],
+        [
+          587,
+          1724
+        ],
+        [
+          1737,
+          2462
+        ],
+        [
+          2475,
+          4896
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s5": {
+      "durationMs": 5160,
+      "chunks": [
+        [
+          100,
+          1237
+        ],
+        [
+          1412,
+          2099
+        ],
+        [
+          2112,
+          3062
+        ],
+        [
+          3075,
+          5160
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s6": {
+      "durationMs": 4152,
+      "chunks": [
+        [
+          100,
+          587
+        ],
+        [
+          600,
+          1287
+        ],
+        [
+          1300,
+          2137
+        ],
+        [
+          2150,
+          4152
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s7": {
+      "durationMs": 5808,
+      "chunks": [
+        [
+          100,
           675
         ],
         [
-          950,
-          2487
+          850,
+          2512
         ],
         [
-          2487,
-          3650
+          2525,
+          3537
         ],
         [
-          3650,
-          5520
+          3550,
+          5808
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s8": {
-      "durationMs": 3504,
+      "durationMs": 3792,
       "chunks": [
         [
-          50,
-          800
+          100,
+          687
         ],
         [
-          800,
-          1912
+          700,
+          1675
         ],
         [
-          1912,
-          2412
+          1687,
+          2187
         ],
         [
-          2412,
-          3504
+          2200,
+          3792
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
@@ -1422,1550 +1422,20 @@ export const AUDIO_TIMINGS: AudioTimings = {
       "durationMs": 5592,
       "chunks": [
         [
-          50,
-          1049
-        ],
-        [
-          1350,
-          2037
-        ],
-        [
-          2037,
-          3124
-        ],
-        [
-          3125,
-          5592
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s10": {
-      "durationMs": 4104,
-      "chunks": [
-        [
-          50,
-          824
-        ],
-        [
-          825,
-          1924
-        ],
-        [
-          1925,
-          2450
-        ],
-        [
-          2450,
-          4104
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s11": {
-      "durationMs": 4512,
-      "chunks": [
-        [
-          50,
-          662
-        ],
-        [
-          662,
-          1675
-        ],
-        [
-          1675,
-          2537
-        ],
-        [
-          2537,
-          4512
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s12": {
-      "durationMs": 5736,
-      "chunks": [
-        [
-          50,
-          950
-        ],
-        [
-          950,
-          2425
-        ],
-        [
-          2425,
-          3362
-        ],
-        [
-          3362,
-          5736
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s13": {
-      "durationMs": 3696,
-      "chunks": [
-        [
-          50,
-          1175
-        ],
-        [
-          1175,
-          1812
-        ],
-        [
-          1812,
-          2437
-        ],
-        [
-          2437,
-          3696
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    }
-  },
-  "lump-old-man": {
-    "s0": {
-      "durationMs": 5424,
-      "chunks": [
-        [
-          50,
-          1212
-        ],
-        [
-          1550,
-          3437
-        ],
-        [
-          3437,
-          4262
-        ],
-        [
-          4262,
-          5424
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s1": {
-      "durationMs": 4680,
-      "chunks": [
-        [
-          50,
-          662
-        ],
-        [
-          662,
-          1849
-        ],
-        [
-          1850,
-          2625
-        ],
-        [
-          2625,
-          4680
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s2": {
-      "durationMs": 5136,
-      "chunks": [
-        [
-          50,
-          837
-        ],
-        [
-          1137,
-          1812
-        ],
-        [
-          1812,
-          3262
-        ],
-        [
-          3262,
-          5136
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s3": {
-      "durationMs": 4632,
-      "chunks": [
-        [
-          50,
-          825
-        ],
-        [
-          825,
-          2312
-        ],
-        [
-          2312,
-          3024
-        ],
-        [
-          3025,
-          4632
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s4": {
-      "durationMs": 4224,
-      "chunks": [
-        [
-          50,
-          1037
-        ],
-        [
-          1312,
-          2099
-        ],
-        [
-          2100,
-          2862
-        ],
-        [
-          2862,
-          4224
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s5": {
-      "durationMs": 3864,
-      "chunks": [
-        [
-          50,
-          1012
-        ],
-        [
-          1012,
-          2250
-        ],
-        [
-          2250,
-          2575
-        ],
-        [
-          2575,
-          3864
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s6": {
-      "durationMs": 4824,
-      "chunks": [
-        [
-          50,
-          637
-        ],
-        [
-          637,
-          1687
-        ],
-        [
-          1687,
-          2499
-        ],
-        [
-          2500,
-          4824
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s7": {
-      "durationMs": 5040,
-      "chunks": [
-        [
-          50,
-          987
-        ],
-        [
-          987,
-          2537
-        ],
-        [
-          2537,
-          3450
-        ],
-        [
-          3450,
-          5040
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s8": {
-      "durationMs": 5928,
-      "chunks": [
-        [
-          50,
-          750
-        ],
-        [
-          750,
-          1937
-        ],
-        [
-          1937,
-          3287
-        ],
-        [
-          3287,
-          5928
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s9": {
-      "durationMs": 4704,
-      "chunks": [
-        [
-          50,
-          1262
-        ],
-        [
-          1262,
-          2687
-        ],
-        [
-          2687,
-          3324
-        ],
-        [
-          3325,
-          4704
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s10": {
-      "durationMs": 4896,
-      "chunks": [
-        [
-          50,
-          999
-        ],
-        [
-          1000,
-          1537
-        ],
-        [
-          1537,
-          2512
-        ],
-        [
-          2512,
-          4896
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s11": {
-      "durationMs": 5256,
-      "chunks": [
-        [
-          50,
-          1575
-        ],
-        [
-          1575,
-          2674
-        ],
-        [
-          2675,
-          3425
-        ],
-        [
-          3425,
-          5256
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s12": {
-      "durationMs": 4944,
-      "chunks": [
-        [
-          50,
-          1399
-        ],
-        [
-          1400,
-          2562
-        ],
-        [
-          2562,
-          3087
-        ],
-        [
-          3087,
-          4944
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s13": {
-      "durationMs": 4056,
-      "chunks": [
-        [
-          50,
-          1274
+          100,
+          1074
         ],
         [
           1275,
-          1925
-        ],
-        [
-          1925,
-          2437
-        ],
-        [
-          2437,
-          4056
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    }
-  },
-  "gold-axe": {
-    "s0": {
-      "durationMs": 4896,
-      "chunks": [
-        [
-          50,
-          1212
-        ],
-        [
-          1550,
-          2837
-        ],
-        [
-          2837,
-          3725
-        ],
-        [
-          3725,
-          4896
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s1": {
-      "durationMs": 5496,
-      "chunks": [
-        [
-          50,
-          787
-        ],
-        [
-          1075,
-          1850
-        ],
-        [
-          1850,
-          3612
-        ],
-        [
-          3612,
-          5496
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s2": {
-      "durationMs": 4920,
-      "chunks": [
-        [
-          50,
-          612
-        ],
-        [
-          612,
-          1737
-        ],
-        [
-          1737,
-          3062
-        ],
-        [
-          3062,
-          4920
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s3": {
-      "durationMs": 4800,
-      "chunks": [
-        [
-          50,
-          687
-        ],
-        [
-          1025,
-          1850
-        ],
-        [
-          1850,
-          3487
-        ],
-        [
-          3487,
-          4800
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s4": {
-      "durationMs": 4944,
-      "chunks": [
-        [
-          50,
-          925
-        ],
-        [
-          925,
-          2249
-        ],
-        [
-          2250,
-          2725
-        ],
-        [
-          2725,
-          4944
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s5": {
-      "durationMs": 4776,
-      "chunks": [
-        [
-          50,
-          1299
-        ],
-        [
-          1300,
-          2474
-        ],
-        [
-          2475,
-          3162
-        ],
-        [
-          3162,
-          4776
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s6": {
-      "durationMs": 4464,
-      "chunks": [
-        [
-          50,
-          937
-        ],
-        [
-          937,
-          1737
-        ],
-        [
-          1737,
-          2787
-        ],
-        [
-          2787,
-          4464
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s7": {
-      "durationMs": 3768,
-      "chunks": [
-        [
-          50,
-          912
-        ],
-        [
-          912,
-          2237
-        ],
-        [
-          2237,
-          3768
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s8": {
-      "durationMs": 5808,
-      "chunks": [
-        [
-          50,
-          925
-        ],
-        [
-          925,
-          2550
-        ],
-        [
-          2550,
-          3462
-        ],
-        [
-          3462,
-          5808
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s9": {
-      "durationMs": 6216,
-      "chunks": [
-        [
-          50,
-          937
-        ],
-        [
-          937,
-          2412
-        ],
-        [
-          2412,
-          4250
-        ],
-        [
-          4250,
-          6216
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s10": {
-      "durationMs": 5904,
-      "chunks": [
-        [
-          50,
-          1237
-        ],
-        [
-          1237,
-          2637
-        ],
-        [
-          2637,
-          3700
-        ],
-        [
-          3700,
-          5904
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s11": {
-      "durationMs": 5376,
-      "chunks": [
-        [
-          50,
-          887
-        ],
-        [
-          887,
-          2262
-        ],
-        [
-          2262,
-          3287
-        ],
-        [
-          3287,
-          5376
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s12": {
-      "durationMs": 6576,
-      "chunks": [
-        [
-          50,
-          1337
-        ],
-        [
-          1337,
-          2500
-        ],
-        [
-          2500,
-          3350
-        ],
-        [
-          3725,
-          6576
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s13": {
-      "durationMs": 4152,
-      "chunks": [
-        [
-          50,
-          1324
-        ],
-        [
-          1325,
-          2537
-        ],
-        [
-          2537,
-          4152
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    }
-  },
-  "kind-brothers": {
-    "s0": {
-      "durationMs": 4776,
-      "chunks": [
-        [
-          50,
-          1224
-        ],
-        [
-          1537,
-          3049
-        ],
-        [
-          3050,
-          3600
-        ],
-        [
-          3600,
-          4776
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s1": {
-      "durationMs": 4632,
-      "chunks": [
-        [
-          50,
-          462
-        ],
-        [
-          462,
-          1649
-        ],
-        [
-          2050,
-          2725
-        ],
-        [
-          2725,
-          4632
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s2": {
-      "durationMs": 5016,
-      "chunks": [
-        [
-          50,
-          1062
-        ],
-        [
-          1337,
-          2450
-        ],
-        [
-          2450,
-          3449
-        ],
-        [
-          3450,
-          5016
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s3": {
-      "durationMs": 3744,
-      "chunks": [
-        [
-          50,
-          737
-        ],
-        [
-          737,
-          1312
-        ],
-        [
-          1312,
-          2150
-        ],
-        [
-          2150,
-          3744
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s4": {
-      "durationMs": 4248,
-      "chunks": [
-        [
-          50,
-          487
-        ],
-        [
-          487,
-          1437
-        ],
-        [
-          1437,
-          2425
-        ],
-        [
-          2425,
-          4248
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s5": {
-      "durationMs": 4512,
-      "chunks": [
-        [
-          50,
-          575
-        ],
-        [
-          575,
-          1050
-        ],
-        [
-          1050,
-          2700
-        ],
-        [
-          2700,
-          4512
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s6": {
-      "durationMs": 4272,
-      "chunks": [
-        [
-          50,
-          775
-        ],
-        [
-          775,
-          1474
-        ],
-        [
-          1475,
-          2287
-        ],
-        [
-          2287,
-          4272
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s7": {
-      "durationMs": 5016,
-      "chunks": [
-        [
-          50,
-          1137
-        ],
-        [
-          1437,
-          1862
-        ],
-        [
-          1862,
-          3112
-        ],
-        [
-          3112,
-          5016
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s8": {
-      "durationMs": 4824,
-      "chunks": [
-        [
-          50,
-          924
-        ],
-        [
-          1250,
-          1837
+          1825
         ],
         [
           1837,
-          2787
-        ],
-        [
-          2787,
-          4824
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s9": {
-      "durationMs": 4680,
-      "chunks": [
-        [
-          50,
-          949
-        ],
-        [
-          950,
-          2100
-        ],
-        [
-          2100,
-          2912
-        ],
-        [
-          2912,
-          4680
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s10": {
-      "durationMs": 3216,
-      "chunks": [
-        [
-          50,
-          1700
-        ],
-        [
-          1700,
-          3216
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s11": {
-      "durationMs": 4368,
-      "chunks": [
-        [
-          50,
-          925
-        ],
-        [
-          925,
-          2249
-        ],
-        [
-          2250,
-          2862
+          2849
         ],
         [
           2862,
-          4368
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s12": {
-      "durationMs": 4944,
-      "chunks": [
-        [
-          50,
-          1162
-        ],
-        [
-          1450,
-          2512
-        ],
-        [
-          2512,
-          3112
-        ],
-        [
-          3112,
-          4944
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s13": {
-      "durationMs": 4392,
-      "chunks": [
-        [
-          50,
-          1600
-        ],
-        [
-          1600,
-          2687
-        ],
-        [
-          2687,
-          4392
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    }
-  },
-  "shim-cheong": {
-    "s0": {
-      "durationMs": 5232,
-      "chunks": [
-        [
-          50,
-          1212
-        ],
-        [
-          1487,
-          2450
-        ],
-        [
-          2450,
-          3574
-        ],
-        [
-          3575,
-          5232
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s1": {
-      "durationMs": 6480,
-      "chunks": [
-        [
-          50,
-          1487
-        ],
-        [
-          1487,
-          2850
-        ],
-        [
-          2850,
-          3950
-        ],
-        [
-          3950,
-          6480
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s2": {
-      "durationMs": 4968,
-      "chunks": [
-        [
-          50,
-          812
-        ],
-        [
-          1087,
-          1724
-        ],
-        [
-          1725,
-          2950
-        ],
-        [
-          2950,
-          4968
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s3": {
-      "durationMs": 5520,
-      "chunks": [
-        [
-          50,
-          825
-        ],
-        [
-          825,
-          2712
-        ],
-        [
-          2712,
-          3762
-        ],
-        [
-          3762,
-          5520
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s4": {
-      "durationMs": 5184,
-      "chunks": [
-        [
-          50,
-          800
-        ],
-        [
-          1075,
-          1937
-        ],
-        [
-          1937,
-          3862
-        ],
-        [
-          3862,
-          5184
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s5": {
-      "durationMs": 4968,
-      "chunks": [
-        [
-          50,
-          2300
-        ],
-        [
-          2300,
-          3112
-        ],
-        [
-          3112,
-          3637
-        ],
-        [
-          3637,
-          4968
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s6": {
-      "durationMs": 5832,
-      "chunks": [
-        [
-          50,
-          1724
-        ],
-        [
-          1962,
-          2537
-        ],
-        [
-          2537,
-          3637
-        ],
-        [
-          3637,
-          5832
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s7": {
-      "durationMs": 5232,
-      "chunks": [
-        [
-          50,
-          712
-        ],
-        [
-          1012,
-          1874
-        ],
-        [
-          1875,
-          3137
-        ],
-        [
-          3137,
-          5232
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s8": {
-      "durationMs": 4560,
-      "chunks": [
-        [
-          50,
-          837
-        ],
-        [
-          837,
-          1974
-        ],
-        [
-          1975,
-          2787
-        ],
-        [
-          2787,
-          4560
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s9": {
-      "durationMs": 5256,
-      "chunks": [
-        [
-          50,
-          775
-        ],
-        [
-          1050,
-          2637
-        ],
-        [
-          2637,
-          3712
-        ],
-        [
-          3712,
-          5256
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s10": {
-      "durationMs": 4944,
-      "chunks": [
-        [
-          50,
-          1037
-        ],
-        [
-          1037,
-          2212
-        ],
-        [
-          2512,
-          3274
-        ],
-        [
-          3275,
-          4944
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s11": {
-      "durationMs": 4488,
-      "chunks": [
-        [
-          50,
-          800
-        ],
-        [
-          800,
-          1887
-        ],
-        [
-          1887,
-          2949
-        ],
-        [
-          2950,
-          4488
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s12": {
-      "durationMs": 5808,
-      "chunks": [
-        [
-          50,
-          1587
-        ],
-        [
-          1587,
-          2949
-        ],
-        [
-          2950,
-          4237
-        ],
-        [
-          4237,
-          5808
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s13": {
-      "durationMs": 4560,
-      "chunks": [
-        [
-          50,
-          1774
-        ],
-        [
-          1775,
-          2350
-        ],
-        [
-          2350,
-          2812
-        ],
-        [
-          2812,
-          4560
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    }
-  },
-  "rabbit-and-dragon": {
-    "s0": {
-      "durationMs": 4704,
-      "chunks": [
-        [
-          50,
-          1212
-        ],
-        [
-          1537,
-          2912
-        ],
-        [
-          2912,
-          3512
-        ],
-        [
-          3512,
-          4704
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s1": {
-      "durationMs": 4536,
-      "chunks": [
-        [
-          50,
-          800
-        ],
-        [
-          1087,
-          1799
-        ],
-        [
-          1800,
-          2874
-        ],
-        [
-          2875,
-          4536
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s2": {
-      "durationMs": 4632,
-      "chunks": [
-        [
-          50,
-          800
-        ],
-        [
-          800,
-          2150
-        ],
-        [
-          2150,
-          3249
-        ],
-        [
-          3250,
-          4632
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s3": {
-      "durationMs": 5040,
-      "chunks": [
-        [
-          50,
-          862
-        ],
-        [
-          862,
-          2337
-        ],
-        [
-          2337,
-          3575
-        ],
-        [
-          3575,
-          5040
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s4": {
-      "durationMs": 4584,
-      "chunks": [
-        [
-          50,
-          950
-        ],
-        [
-          950,
-          1987
-        ],
-        [
-          1987,
-          2812
-        ],
-        [
-          2812,
-          4584
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s5": {
-      "durationMs": 4824,
-      "chunks": [
-        [
-          50,
-          887
-        ],
-        [
-          887,
-          1712
-        ],
-        [
-          1712,
-          2862
-        ],
-        [
-          2862,
-          4824
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s6": {
-      "durationMs": 3768,
-      "chunks": [
-        [
-          50,
-          575
-        ],
-        [
-          575,
-          1299
-        ],
-        [
-          1300,
-          2324
-        ],
-        [
-          2325,
-          3768
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s7": {
-      "durationMs": 5088,
-      "chunks": [
-        [
-          50,
-          575
-        ],
-        [
-          575,
-          1850
-        ],
-        [
-          2187,
-          3675
-        ],
-        [
-          3675,
-          5088
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s8": {
-      "durationMs": 4056,
-      "chunks": [
-        [
-          50,
-          687
-        ],
-        [
-          687,
-          1925
-        ],
-        [
-          1925,
-          2525
-        ],
-        [
-          2525,
-          4056
-        ]
-      ],
-      "method": "WordBoundary(unmatched=0)"
-    },
-    "s9": {
-      "durationMs": 4296,
-      "chunks": [
-        [
-          50,
-          700
-        ],
-        [
-          700,
-          1812
-        ],
-        [
-          1812,
-          2974
-        ],
-        [
-          2975,
-          4296
+          5592
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
@@ -2974,86 +1444,1616 @@ export const AUDIO_TIMINGS: AudioTimings = {
       "durationMs": 4416,
       "chunks": [
         [
-          50,
-          775
+          100,
+          749
         ],
         [
-          775,
-          2037
+          762,
+          1650
         ],
         [
-          2037,
-          2950
+          1662,
+          2224
         ],
         [
-          2950,
+          2237,
           4416
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s11": {
-      "durationMs": 5640,
+      "durationMs": 4680,
       "chunks": [
         [
-          50,
-          1612
+          100,
+          625
         ],
         [
-          1612,
-          2837
+          637,
+          1437
         ],
         [
-          2837,
-          3787
+          1450,
+          2224
         ],
         [
-          3787,
-          5640
+          2237,
+          4680
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s12": {
-      "durationMs": 4128,
+      "durationMs": 5424,
       "chunks": [
         [
-          50,
-          575
+          100,
+          762
+        ],
+        [
+          775,
+          2074
+        ],
+        [
+          2087,
+          2775
+        ],
+        [
+          2787,
+          5424
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s13": {
+      "durationMs": 3912,
+      "chunks": [
+        [
+          100,
+          987
+        ],
+        [
+          1000,
+          1637
+        ],
+        [
+          1650,
+          2250
+        ],
+        [
+          2262,
+          3912
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    }
+  },
+  "lump-old-man": {
+    "s0": {
+      "durationMs": 5568,
+      "chunks": [
+        [
+          100,
+          1187
+        ],
+        [
+          1412,
+          3012
+        ],
+        [
+          3025,
+          3887
+        ],
+        [
+          3900,
+          5568
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s1": {
+      "durationMs": 5040,
+      "chunks": [
+        [
+          100,
+          700
+        ],
+        [
+          712,
+          1749
+        ],
+        [
+          1762,
+          2349
+        ],
+        [
+          2362,
+          5040
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s2": {
+      "durationMs": 5112,
+      "chunks": [
+        [
+          100,
+          725
+        ],
+        [
+          975,
+          1500
+        ],
+        [
+          1512,
+          2825
+        ],
+        [
+          2837,
+          5112
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s3": {
+      "durationMs": 4584,
+      "chunks": [
+        [
+          100,
+          650
+        ],
+        [
+          662,
+          1987
+        ],
+        [
+          2000,
+          2537
+        ],
+        [
+          2550,
+          4584
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s4": {
+      "durationMs": 4464,
+      "chunks": [
+        [
+          100,
+          987
+        ],
+        [
+          1125,
+          1850
+        ],
+        [
+          1862,
+          2624
+        ],
+        [
+          2637,
+          4464
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s5": {
+      "durationMs": 3936,
+      "chunks": [
+        [
+          100,
+          875
+        ],
+        [
+          887,
+          1950
+        ],
+        [
+          1962,
+          2287
+        ],
+        [
+          2300,
+          3936
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s6": {
+      "durationMs": 4992,
+      "chunks": [
+        [
+          100,
+          612
+        ],
+        [
+          625,
+          1587
+        ],
+        [
+          1600,
+          2325
+        ],
+        [
+          2337,
+          4992
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s7": {
+      "durationMs": 4896,
+      "chunks": [
+        [
+          100,
+          862
+        ],
+        [
+          875,
+          2149
+        ],
+        [
+          2162,
+          3037
+        ],
+        [
+          3050,
+          4896
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s8": {
+      "durationMs": 5832,
+      "chunks": [
+        [
+          100,
+          637
+        ],
+        [
+          650,
+          1762
+        ],
+        [
+          1775,
+          2887
+        ],
+        [
+          2900,
+          5832
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s9": {
+      "durationMs": 4800,
+      "chunks": [
+        [
+          100,
+          1125
+        ],
+        [
+          1137,
+          2362
+        ],
+        [
+          2375,
+          2987
+        ],
+        [
+          3000,
+          4800
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s10": {
+      "durationMs": 4824,
+      "chunks": [
+        [
+          100,
+          812
+        ],
+        [
+          825,
+          1350
+        ],
+        [
+          1362,
+          2224
+        ],
+        [
+          2237,
+          4824
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s11": {
+      "durationMs": 5616,
+      "chunks": [
+        [
+          100,
+          1575
+        ],
+        [
+          1587,
+          2487
+        ],
+        [
+          2500,
+          3387
+        ],
+        [
+          3400,
+          5616
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s12": {
+      "durationMs": 5256,
+      "chunks": [
+        [
+          100,
+          1225
+        ],
+        [
+          1237,
+          2474
+        ],
+        [
+          2487,
+          3074
+        ],
+        [
+          3087,
+          5256
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s13": {
+      "durationMs": 4056,
+      "chunks": [
+        [
+          100,
+          1274
+        ],
+        [
+          1287,
+          1737
+        ],
+        [
+          1750,
+          2162
+        ],
+        [
+          2175,
+          4056
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    }
+  },
+  "gold-axe": {
+    "s0": {
+      "durationMs": 5136,
+      "chunks": [
+        [
+          100,
+          1199
+        ],
+        [
+          1362,
+          2537
+        ],
+        [
+          2550,
+          3449
+        ],
+        [
+          3462,
+          5136
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s1": {
+      "durationMs": 5688,
+      "chunks": [
+        [
+          100,
+          775
+        ],
+        [
+          1050,
+          1712
+        ],
+        [
+          1725,
+          3274
+        ],
+        [
+          3287,
+          5688
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s2": {
+      "durationMs": 4584,
+      "chunks": [
+        [
+          100,
+          537
+        ],
+        [
+          550,
+          1387
+        ],
+        [
+          1400,
+          2412
+        ],
+        [
+          2425,
+          4584
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s3": {
+      "durationMs": 4920,
+      "chunks": [
+        [
+          100,
+          687
+        ],
+        [
+          875,
+          1525
+        ],
+        [
+          1537,
+          3024
+        ],
+        [
+          3037,
+          4920
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s4": {
+      "durationMs": 4968,
+      "chunks": [
+        [
+          100,
+          800
+        ],
+        [
+          812,
+          2099
+        ],
+        [
+          2112,
+          2449
+        ],
+        [
+          2462,
+          4968
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s5": {
+      "durationMs": 4944,
+      "chunks": [
+        [
+          100,
+          1212
+        ],
+        [
+          1225,
+          2387
+        ],
+        [
+          2400,
+          3062
+        ],
+        [
+          3075,
+          4944
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s6": {
+      "durationMs": 4224,
+      "chunks": [
+        [
+          100,
+          662
+        ],
+        [
+          675,
+          1300
+        ],
+        [
+          1312,
+          2175
+        ],
+        [
+          2187,
+          4224
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s7": {
+      "durationMs": 3912,
+      "chunks": [
+        [
+          100,
+          825
+        ],
+        [
+          837,
+          2075
+        ],
+        [
+          2087,
+          3912
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s8": {
+      "durationMs": 5256,
+      "chunks": [
+        [
+          100,
+          712
+        ],
+        [
+          725,
+          2125
+        ],
+        [
+          2137,
+          2724
+        ],
+        [
+          2737,
+          5256
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s9": {
+      "durationMs": 5952,
+      "chunks": [
+        [
+          100,
+          862
+        ],
+        [
+          875,
+          2312
+        ],
+        [
+          2325,
+          3799
+        ],
+        [
+          3812,
+          5952
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s10": {
+      "durationMs": 5856,
+      "chunks": [
+        [
+          100,
+          1125
+        ],
+        [
+          1137,
+          2400
+        ],
+        [
+          2412,
+          3475
+        ],
+        [
+          3487,
+          5856
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s11": {
+      "durationMs": 5088,
+      "chunks": [
+        [
+          100,
+          800
+        ],
+        [
+          812,
+          1874
+        ],
+        [
+          1887,
+          2674
+        ],
+        [
+          2687,
+          5088
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s12": {
+      "durationMs": 6528,
+      "chunks": [
+        [
+          100,
+          1262
+        ],
+        [
+          1275,
+          2537
+        ],
+        [
+          2550,
+          3337
+        ],
+        [
+          3600,
+          6528
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s13": {
+      "durationMs": 4008,
+      "chunks": [
+        [
+          100,
+          1100
+        ],
+        [
+          1112,
+          2175
+        ],
+        [
+          2187,
+          4008
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    }
+  },
+  "kind-brothers": {
+    "s0": {
+      "durationMs": 4968,
+      "chunks": [
+        [
+          100,
+          1199
+        ],
+        [
+          1387,
+          2750
+        ],
+        [
+          2762,
+          3299
+        ],
+        [
+          3312,
+          4968
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s1": {
+      "durationMs": 4896,
+      "chunks": [
+        [
+          100,
+          525
+        ],
+        [
+          537,
+          1624
+        ],
+        [
+          1800,
+          2350
+        ],
+        [
+          2362,
+          4896
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s2": {
+      "durationMs": 5112,
+      "chunks": [
+        [
+          100,
+          987
+        ],
+        [
+          1162,
+          2162
+        ],
+        [
+          2175,
+          3087
+        ],
+        [
+          3100,
+          5112
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s3": {
+      "durationMs": 3696,
+      "chunks": [
+        [
+          100,
+          625
+        ],
+        [
+          637,
+          999
+        ],
+        [
+          1012,
+          1675
+        ],
+        [
+          1687,
+          3696
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s4": {
+      "durationMs": 4944,
+      "chunks": [
+        [
+          100,
+          550
+        ],
+        [
+          562,
+          1450
+        ],
+        [
+          1462,
+          2512
+        ],
+        [
+          2525,
+          4944
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s5": {
+      "durationMs": 4512,
+      "chunks": [
+        [
+          100,
+          487
+        ],
+        [
+          500,
+          912
+        ],
+        [
+          925,
+          2400
+        ],
+        [
+          2412,
+          4512
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s6": {
+      "durationMs": 4152,
+      "chunks": [
+        [
+          100,
+          637
+        ],
+        [
+          650,
+          1200
+        ],
+        [
+          1212,
+          1924
+        ],
+        [
+          1937,
+          4152
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s7": {
+      "durationMs": 5472,
+      "chunks": [
+        [
+          100,
+          1200
+        ],
+        [
+          1425,
+          1837
+        ],
+        [
+          1850,
+          3050
+        ],
+        [
+          3062,
+          5472
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s8": {
+      "durationMs": 5160,
+      "chunks": [
+        [
+          100,
+          1024
+        ],
+        [
+          1237,
+          1762
+        ],
+        [
+          1775,
+          2600
+        ],
+        [
+          2612,
+          5160
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s9": {
+      "durationMs": 4776,
+      "chunks": [
+        [
+          100,
+          837
+        ],
+        [
+          850,
+          1950
+        ],
+        [
+          1962,
+          2612
+        ],
+        [
+          2625,
+          4776
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s10": {
+      "durationMs": 3360,
+      "chunks": [
+        [
+          100,
+          1525
+        ],
+        [
+          1537,
+          3360
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s11": {
+      "durationMs": 4704,
+      "chunks": [
+        [
+          100,
+          825
+        ],
+        [
+          837,
+          2124
+        ],
+        [
+          2137,
+          2812
+        ],
+        [
+          2825,
+          4704
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s12": {
+      "durationMs": 5256,
+      "chunks": [
+        [
+          100,
+          1162
+        ],
+        [
+          1300,
+          2337
+        ],
+        [
+          2350,
+          2987
+        ],
+        [
+          3000,
+          5256
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s13": {
+      "durationMs": 4656,
+      "chunks": [
+        [
+          100,
+          1362
+        ],
+        [
+          1375,
+          2474
+        ],
+        [
+          2487,
+          4656
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    }
+  },
+  "shim-cheong": {
+    "s0": {
+      "durationMs": 5400,
+      "chunks": [
+        [
+          100,
+          1200
+        ],
+        [
+          1387,
+          2162
+        ],
+        [
+          2175,
+          3175
+        ],
+        [
+          3187,
+          5400
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s1": {
+      "durationMs": 6000,
+      "chunks": [
+        [
+          100,
+          1212
+        ],
+        [
+          1225,
+          2437
+        ],
+        [
+          2450,
+          3250
+        ],
+        [
+          3262,
+          6000
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s2": {
+      "durationMs": 5184,
+      "chunks": [
+        [
+          100,
+          775
+        ],
+        [
+          962,
+          1587
+        ],
+        [
+          1600,
+          2612
+        ],
+        [
+          2625,
+          5184
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s3": {
+      "durationMs": 5280,
+      "chunks": [
+        [
+          100,
+          637
+        ],
+        [
+          650,
+          2424
+        ],
+        [
+          2437,
+          3224
+        ],
+        [
+          3237,
+          5280
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s4": {
+      "durationMs": 5256,
+      "chunks": [
+        [
+          100,
+          724
+        ],
+        [
+          862,
+          1649
+        ],
+        [
+          1662,
+          3412
+        ],
+        [
+          3425,
+          5256
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s5": {
+      "durationMs": 4824,
+      "chunks": [
+        [
+          100,
+          2037
+        ],
+        [
+          2050,
+          2675
+        ],
+        [
+          2687,
+          3124
+        ],
+        [
+          3137,
+          4824
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s6": {
+      "durationMs": 5928,
+      "chunks": [
+        [
+          100,
+          1587
+        ],
+        [
+          1800,
+          2337
+        ],
+        [
+          2350,
+          3387
+        ],
+        [
+          3400,
+          5928
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s7": {
+      "durationMs": 5400,
+      "chunks": [
+        [
+          100,
+          625
+        ],
+        [
+          800,
+          1675
+        ],
+        [
+          1687,
+          2787
+        ],
+        [
+          2800,
+          5400
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s8": {
+      "durationMs": 4632,
+      "chunks": [
+        [
+          100,
+          662
+        ],
+        [
+          675,
+          1724
+        ],
+        [
+          1737,
+          2449
+        ],
+        [
+          2462,
+          4632
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s9": {
+      "durationMs": 5400,
+      "chunks": [
+        [
+          100,
+          712
+        ],
+        [
+          900,
+          2337
+        ],
+        [
+          2350,
+          3374
+        ],
+        [
+          3387,
+          5400
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s10": {
+      "durationMs": 4920,
+      "chunks": [
+        [
+          100,
+          887
+        ],
+        [
+          900,
+          1962
+        ],
+        [
+          2162,
+          2799
+        ],
+        [
+          2812,
+          4920
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s11": {
+      "durationMs": 4584,
+      "chunks": [
+        [
+          100,
+          750
+        ],
+        [
+          762,
+          1699
+        ],
+        [
+          1712,
+          2662
+        ],
+        [
+          2675,
+          4584
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s12": {
+      "durationMs": 5376,
+      "chunks": [
+        [
+          100,
+          1425
+        ],
+        [
+          1437,
+          2512
+        ],
+        [
+          2525,
+          3424
+        ],
+        [
+          3437,
+          5376
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s13": {
+      "durationMs": 4608,
+      "chunks": [
+        [
+          100,
+          1549
+        ],
+        [
+          1562,
+          2187
+        ],
+        [
+          2200,
+          2625
+        ],
+        [
+          2637,
+          4608
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    }
+  },
+  "rabbit-and-dragon": {
+    "s0": {
+      "durationMs": 4752,
+      "chunks": [
+        [
+          100,
+          1224
+        ],
+        [
+          1425,
+          2587
+        ],
+        [
+          2600,
+          3100
+        ],
+        [
+          3112,
+          4752
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s1": {
+      "durationMs": 4608,
+      "chunks": [
+        [
+          100,
+          750
+        ],
+        [
+          1012,
+          1624
+        ],
+        [
+          1637,
+          2512
+        ],
+        [
+          2525,
+          4608
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s2": {
+      "durationMs": 4680,
+      "chunks": [
+        [
+          100,
+          587
+        ],
+        [
+          600,
+          1850
+        ],
+        [
+          1862,
+          2987
+        ],
+        [
+          3000,
+          4680
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s3": {
+      "durationMs": 4968,
+      "chunks": [
+        [
+          100,
+          687
+        ],
+        [
+          700,
+          1974
+        ],
+        [
+          1987,
+          3075
+        ],
+        [
+          3087,
+          4968
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s4": {
+      "durationMs": 4656,
+      "chunks": [
+        [
+          100,
+          800
+        ],
+        [
+          812,
+          1750
+        ],
+        [
+          1762,
+          2474
+        ],
+        [
+          2487,
+          4656
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s5": {
+      "durationMs": 4632,
+      "chunks": [
+        [
+          100,
+          737
+        ],
+        [
+          750,
+          1412
+        ],
+        [
+          1425,
+          2362
+        ],
+        [
+          2375,
+          4632
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s6": {
+      "durationMs": 3960,
+      "chunks": [
+        [
+          100,
+          562
         ],
         [
           575,
           1162
         ],
         [
-          1162,
-          2812
+          1175,
+          2100
         ],
         [
-          2812,
-          4128
+          2112,
+          3960
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s7": {
+      "durationMs": 5280,
+      "chunks": [
+        [
+          100,
+          625
+        ],
+        [
+          637,
+          1824
+        ],
+        [
+          2087,
+          3300
+        ],
+        [
+          3312,
+          5280
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s8": {
+      "durationMs": 4080,
+      "chunks": [
+        [
+          100,
+          587
+        ],
+        [
+          600,
+          1612
+        ],
+        [
+          1625,
+          2262
+        ],
+        [
+          2275,
+          4080
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s9": {
+      "durationMs": 4512,
+      "chunks": [
+        [
+          100,
+          587
+        ],
+        [
+          600,
+          1599
+        ],
+        [
+          1612,
+          2824
+        ],
+        [
+          2837,
+          4512
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s10": {
+      "durationMs": 4752,
+      "chunks": [
+        [
+          100,
+          675
+        ],
+        [
+          687,
+          1799
+        ],
+        [
+          1812,
+          2837
+        ],
+        [
+          2850,
+          4752
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s11": {
+      "durationMs": 5808,
+      "chunks": [
+        [
+          100,
+          1449
+        ],
+        [
+          1462,
+          2762
+        ],
+        [
+          2775,
+          3737
+        ],
+        [
+          3750,
+          5808
+        ]
+      ],
+      "method": "WordBoundary(unmatched=0)"
+    },
+    "s12": {
+      "durationMs": 4416,
+      "chunks": [
+        [
+          100,
+          550
+        ],
+        [
+          562,
+          1024
+        ],
+        [
+          1037,
+          2725
+        ],
+        [
+          2737,
+          4416
         ]
       ],
       "method": "WordBoundary(unmatched=0)"
     },
     "s13": {
-      "durationMs": 4848,
+      "durationMs": 4920,
       "chunks": [
         [
-          50,
-          1349
+          100,
+          1287
         ],
         [
-          1350,
-          2737
+          1300,
+          2599
         ],
         [
-          2737,
-          3237
+          2612,
+          3099
         ],
         [
-          3237,
-          4848
+          3112,
+          4920
         ]
       ],
       "method": "WordBoundary(unmatched=0)"

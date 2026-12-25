@@ -35,7 +35,7 @@ Vercel에서는 별도 설정 없이 `npm run build` → `dist` 로 바로 배�
 
 - 삽화는 모두 파스텔 3D 클레이 디오라마 톤, **960×540 WebP**(`public/images/`, 글자·말풍선 없음).
 - 각 편 확인 퀴즈 2문항(객관식 1 + 본문 근거 덩어리 터치 1).
-- 나레이션: **`ko-KR-HyunsuNeural`** MP3 140개(`public/audio/{storyId}/s{index}.mp3`, 총 약 3.8MB, 약 11분 분량) + 단어 경계 타임스탬프(`public/audio/timings.json`, `src/data/audioTimings.ts`).
+- 나레이션: **`ko-KR-SunHiNeural`**(선히 · 여성) MP3 140개(`public/audio/{storyId}/s{index}.mp3`, 총 약 3.8MB, 약 11분 분량) + 단어 경계 타임스탬프(`public/audio/timings.json`, `src/data/audioTimings.ts`).
 
 ## 기능
 
@@ -49,7 +49,7 @@ Vercel에서는 별도 설정 없이 `npm run build` → `dist` 로 바로 배�
 - 장면 삽화: 문장이 넘어갈 때 `sceneImage`가 붙은 지점에서 부드럽게 크로스페이드 전환 + 장면 라벨 칩
 - 3모드 탭
   - **색깔 읽기**: 의미 단위 4색(언제·어디서 `#4A90E2` · 누가 `#E87A3E` · 무엇을 `#38A169` · 어쨌다 `#8B5CF6`) 컬러 + 밑줄 + `/` 구분. 활성 덩어리는 노란 형광펜으로 강조(레이아웃 시프트 0px). 덩어리를 탭하면 그 구간만 재생.
-  - **직접 끊기**: 어절 사이 점선 슬롯을 눌러 `/`를 긋는 게임. 맞추면 빨간 `/` + 효과음, 틀리면 카드 흔들림 + 힌트. 전부 맞추면 `끊어 읽기 성공!` + 컨페티.
+  - **직접 끊기**: 어절 사이 점선 슬롯을 눌러 `/`를 긋는 게임. 맞추면 빨간 `/` + 효과음, 틀리면 카드 흔들림 + 힌트. 전부 맞추면 `끊어 읽기 성공!(정확도 XX%)` + 컨페티와 함께 **`다음 문장 ›`(마지막은 `확인 퀴즈 ›`) 큰 버튼**·`‹ 이전` 버튼이 뜨고, 하단 `다음 ›`도 강조되며 다음 문장에서도 `직접 끊기` 모드가 유지됩니다.
   - **그냥 읽기**: 색·밑줄·슬래시 없는 원문 독서.
 - 하단 컨트롤: `느리게` | `▶ 듣기`(정지) | `다음 ›`(마지막 문장은 `확인 퀴즈 ›`)
 - `연속 듣기` ON이면 문장이 끝난 뒤 다음 문장을 자동 재생하고, 다음 문장 MP3를 미리 불러 둡니다(preload).
@@ -60,7 +60,7 @@ Vercel에서는 별도 설정 없이 `npm run build` → `dist` 로 바로 배�
 - `이 이야기 끝나면`: 마지막 문장 재생이 끝나면 자동 해제 + `이야기가 끝났어요. 잘 자요!`
 
 ### 잠금화면 컨트롤 (Media Session API)
-- `MediaMetadata`: 제목(동화 제목) · 아티스트 `쏙쏙 · 현수 선생님` · 앨범 `DAY N · 갈래` · 아트워크(현재 장면 삽화)
+- `MediaMetadata`: 제목(동화 제목) · 아티스트 `쏙쏙 · 선히 선생님` · 앨범 `DAY N · 갈래` · 아트워크(현재 장면 삽화)
 - 액션 핸들러: `play` · `pause` · `previoustrack`(이전 문장) · `nexttrack`(다음 문장)
 
 ### 정답률 통계 (`localStorage`)
@@ -105,7 +105,7 @@ soksok/
 │  ├─ components/            HomeScreen · ReadingScreen · QuizScreen · DoneScreen · TopBar · Confetti · Icons
 │  ├─ App.tsx                화면 전환(home → read → quiz → done)
 │  └─ styles.css             시안 톤·레이아웃 스타일
-├─ scripts/generate_tts.py   Hyunsu 뉴럴 TTS + 타임스탬프 생성기
+├─ scripts/generate_tts.py   SunHi(선히) 뉴럴 TTS + 타임스탬프 생성기
 └─ qa/                       Playwright QA 스크립트와 스크린샷(로컬 전용, git 제외)
 ```
 
