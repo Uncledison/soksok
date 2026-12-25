@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""쏙쏙(Soksok) 정적 TTS 생성기 — ko-KR-HyunsuNeural (랄라 한글과 동일한 현수)
+
+`src/data/stories.ts`에서 각 이야기의 문장(덩어리를 공백으로 이은 원문)을 읽어
+`public/audio/{storyId}/s{index}.mp3`를 문장 통째로 자연스럽게 합성하고,
+WordBoundary 이벤트로 각 덩어리(chunk)의 읽는 구간 [startMs, endMs]를 계산해
+`public/audio/timings.json`과 `src/data/audioTimings.ts`에 저장한다.
+
+사용법:
+    pip install edge-tts   # (ffprobe로 duration 검증)
+    python3 scripts/generate_tts.py
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import re
+import subprocess
+from pathlib import Path
+from typing import Any
+
+import edge_tts
+
+ROOT = Path(__file__).resolve().parent.parent
+STORIES_TS = ROOT / "src" / "data" / "stories.ts"
+OUT_AUDIO = ROOT / "public" / "audio"
+OUT_JSON = OUT_AUDIO / "timings.json"
+OUT_TS = ROOT / "src" / "data" / "audioTimings.ts"
+
+VOICE = "ko-KR-HyunsuNeural"
+
+
+def balanced_slice(text: str, start: int, open_ch: str, close_ch: str) -> str:
+    """text[start] == open_ch 에서 시작해 짝이 맞는 괄호까지 내용을 반환."""
+    assert text[start] == open_ch
+    depth = 0
+    i = start
+    while i < len(text):
+        ch = text[i]
+        if ch == open_ch:
+            depth += 1
+        elif ch == close_ch:
+            depth -= 1
+            if depth == 0:
+                return text[start + 1 : i]
+        i += 1
+    raise ValueError(f"unbalanced {open_ch} at {start}")
+
+
+def parse_stories() -> list[dict[str, Any]]:
+    src = STORIES_TS.read_text(encoding="utf-8")
+    stories: list[dict[str, Any]] = []
+    for m in re.finditer(r"\bid:\s*'([^']+)'", src):
+        story_id = m.group(1)
+        # 이 id 뒤의 sentences: [...] 블록
+        sent_key = src.find("sentences: [", m.end())
+        if sent_key < 0:
+            continue
+        next_id = re.search(r"\bid:\s*'", src[m.end() :])
+        if next_id and m.end() + next_id.start() < sent_key:
+            continue
+        sent_arr = balanced_slice(src, src.index("[", sent_key), "[", "]")
+        sentences: list[list[str]] = []
+        p = 0
+        while True:
+            sm = re.search(r"\bs\(", sent_arr[p:])
+            if not sm:
+                break
+            open_paren = p + sm.end() - 1
+            body = balanced_slice(sent_arr, open_paren, "(", ")")
+            chunks = [cm.group(1) for cm in re.finditer(r"\bc\(\s*'([^']*)'", body)]
+            if chunks:
+                sentences.append(chunks)
+            p = open_paren + 1
+        stories.append({"id": story_id, "sentences": sentences})
+    return stories
+
+
+def ffprobe_duration_ms(path: Path) -> int:
+    out = subprocess.check_output(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            str(path),
+        ],
+        text=True,
+    ).strip()
+    return int(round(float(out) * 1000))
+
+
+def norm_word(s: str) -> str:
+    return re.sub(r"[\s.,!?'\"“”‘’·~…]", "", s).lower()
+
+
+def synth_sentence(text: str, mp3_path: Path) -> list[dict[str, Any]]:
+    async def run() -> tuple[bytes, list[dict[str, Any]]]:
+        comm = edge_tts.Communicate(text, VOICE, boundary="WordBoundary")
+        audio = bytearray()
+        events: list[dict[str, Any]] = []
+        async for ch in comm.stream():
+            if ch["type"] == "audio":
+                audio.extend(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                # offset/duration are in 100-nanosecond ticks
+                events.append(
+                    {
+                        "offset": int(ch["offset"]) // 10_000,
+                        "duration": int(ch["duration"]) // 10_000,
+                        "text": ch["text"],
+                    }
+                )
+        return bytes(audio), events
+
+    last_err: Exception | None = None
+    for attempt in range(1, 6):
+        try:
+            audio, events = asyncio.run(run())
+            if audio:
+                mp3_path.parent.mkdir(parents=True, exist_ok=True)
+                mp3_path.write_bytes(audio)
+                return events
+        except Exception as err:  # noqa: BLE001 - 일시적 연결 종료 재시도
+            last_err = err
+            print(f"  retry {attempt}/5 after error: {err}")
+            import time
+
+            time.sleep(1.5 * attempt)
+    raise RuntimeError(f"TTS failed after retries: {last_err}")
+
+
+def weighted_spans(chunks: list[str], duration_ms: int) -> list[list[int]]:
+    """WordBoundary가 없을 때: 음절 수 + 문장부호 가중치로 비례 배분."""
+    weights: list[float] = []
+    for text in chunks:
+        syllables = len(re.findall(r"[가-힣A-Za-z0-9]", text))
+        punct = len(re.findall(r"[,.;:!?]", text))
+        weights.append(max(1.0, syllables + punct * 1.5))
+    total_w = sum(weights)
+    spans: list[list[int]] = []
+    t = 0.0
+    for w in weights:
+        span = duration_ms * w / total_w
+        start = int(round(t))
+        end = int(round(t + span))
+        spans.append([start, end])
+        t += span
+    spans[-1][1] = duration_ms
+    return spans
+
+
+def align_chunks(chunks: list[str], events: list[dict[str, Any]], duration_ms: int) -> tuple[list[list[int]], str]:
+    tokens: list[tuple[int, str]] = []
+    for ci, chunk in enumerate(chunks):
+        for word in chunk.split():
+            tokens.append((ci, norm_word(word)))
+
+    if not events:
+        return weighted_spans(chunks, duration_ms), "proportional"
+
+    chunk_bounds: dict[int, list[tuple[int, int]]] = {}
+    ti = 0
+    unmatched = 0
+    for ev in events:
+        ew = norm_word(ev["text"])
+        if not ew:
+            continue
+        found = None
+        for j in range(ti, min(ti + 2, len(tokens))):
+            tw = tokens[j][1]
+            if ew == tw or ew.startswith(tw) or tw.startswith(ew):
+                found = j
+                break
+        if found is None:
+            unmatched += 1
+            continue
+        ci = tokens[found][0]
+        chunk_bounds.setdefault(ci, []).append((ev["offset"], ev["offset"] + ev["duration"]))
+        ti = found + 1
+
+    if len(chunk_bounds) < len(chunks):
+        fallback = weighted_spans(chunks, duration_ms)
+        spans: list[list[int]] = []
+        last_end = 0
+        for ci in range(len(chunks)):
+            if ci in chunk_bounds and chunk_bounds[ci]:
+                start = chunk_bounds[ci][0][0]
+                end = chunk_bounds[ci][-1][1]
+                spans.append([start, end])
+                last_end = end
+            else:
+                spans.append(fallback[ci])
+        # 경계 보정: 단조 증가 + 마지막은 전체 길이
+        for i in range(1, len(spans)):
+            spans[i][0] = max(spans[i][0], spans[i - 1][1])
+            spans[i][1] = max(spans[i][1], spans[i][0] + 80)
+        if spans[-1][1] < duration_ms - 50:
+            spans[-1][1] = duration_ms
+        return spans, f"WordBoundary({len(chunk_bounds)}/{len(chunks)} chunks)"
+
+    spans = []
+    for ci in range(len(chunks)):
+        b = chunk_bounds[ci]
+        spans.append([b[0][0], b[-1][1]])
+    # 앞 덩어리의 끝이 다음 덩어리 시작을 넘지 않게
+    for i in range(len(spans) - 1):
+        spans[i][1] = min(spans[i][1], spans[i + 1][0])
+        spans[i][0] = min(spans[i][0], spans[i][1])
+    # 마지막 덩어리는 문장 끝까지 여유를 포함
+    spans[-1][1] = duration_ms
+    return spans, f"WordBoundary(unmatched={unmatched})"
+
+
+def main() -> None:
+    stories = parse_stories()
+    timings: dict[str, Any] = {}
+    total_bytes = 0
+    total_ms = 0
+    count = 0
+    for story in stories:
+        sid = story["id"]
+        timings[sid] = {}
+        for idx, chunks in enumerate(story["sentences"]):
+            text = " ".join(chunks)
+            mp3 = OUT_AUDIO / sid / f"s{idx}.mp3"
+            events = synth_sentence(text, mp3)
+            dur = ffprobe_duration_ms(mp3)
+            spans, method = align_chunks(chunks, events, dur)
+            timings[sid][f"s{idx}"] = {
+                "durationMs": dur,
+                "chunks": spans,
+                "method": method,
+            }
+            size = mp3.stat().st_size
+            total_bytes += size
+            total_ms += dur
+            count += 1
+            print(f"[{sid}] s{idx}: {size} bytes, {dur} ms, {method}, spans={spans}, events={len(events)}")
+            import time
+
+            time.sleep(0.7)
+
+    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+    OUT_JSON.write_text(json.dumps(timings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    ts = (
+        "/** 자동 생성 — scripts/generate_tts.py (ko-KR-HyunsuNeural, WordBoundary) */\n"
+        "export type AudioSentenceTiming = { durationMs: number; chunks: [number, number][]; method?: string };\n"
+        "export type AudioTimings = Record<string, Record<string, AudioSentenceTiming>>;\n\n"
+        f"export const AUDIO_TIMINGS: AudioTimings = {json.dumps(timings, ensure_ascii=False, indent=2)};\n"
+    )
+    OUT_TS.write_text(ts, encoding="utf-8")
+    print(f"TOTAL: {count} mp3, {total_bytes} bytes ({total_bytes/1024/1024:.2f} MB), {total_ms} ms")
+
+
+if __name__ == "__main__":
+    main()

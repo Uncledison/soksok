@@ -505,13 +505,19 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 13px;
+  gap: 9px;
   margin-bottom: 10px;
   font-size: 12px;
   font-weight: 700;
   color: #6f665d;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.legend-roles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .legend-item {
@@ -525,6 +531,46 @@ img {
   height: 8px;
   border-radius: 50%;
   display: inline-block;
+}
+
+.auto-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px 0 7px;
+  border-radius: 999px;
+  border: 1.2px solid #e4dacb;
+  background: #f4ede2;
+  color: #9a8f82;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.auto-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c4b8a7;
+  display: inline-block;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.auto-chip.on {
+  background: #fff3e5;
+  border-color: #f0c49c;
+  color: #c8611d;
+}
+
+.auto-chip.on .auto-dot {
+  background: var(--orange);
+  box-shadow: 0 0 0 2px rgba(238, 125, 51, 0.18);
 }
 
 .reader-card {
@@ -543,6 +589,12 @@ img {
 
 .reader-card::-webkit-scrollbar {
   display: none;
+}
+
+.reader-card.wrong-shake {
+  animation:
+    cardWrongShake 0.45s ease,
+    cardWrongFlash 0.45s ease;
 }
 
 .sentence-area {
@@ -569,22 +621,28 @@ img {
 .chunk {
   color: var(--rt);
   border-bottom: 3.5px solid var(--rc);
-  padding: 0 1px 2px;
+  padding: 0 2px 2px;
+  margin: 0;
   border-radius: 4px;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
   cursor: pointer;
   user-select: none;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+  background-color: transparent;
+  box-shadow: 0 0 0 1.5px transparent;
   transition:
-    background-color 0.15s ease,
-    padding 0.15s ease;
+    background-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
+/* 활성 강조는 배경·그림자만 — 레이아웃 시프트 0px (padding/폰트/밑줄 두께 불변) */
 .chunk.is-active {
-  background: var(--highlight);
-  padding: 3px 8px 2px;
-  border-radius: 12px 12px 10px 10px;
-  box-shadow: 0 0 0 3px var(--highlight);
+  background-color: var(--highlight);
+  box-shadow: 0 0 0 1.5px var(--highlight);
 }
 
 .plain-chunk {
@@ -621,6 +679,15 @@ img {
 }
 
 .now-pill b {
+  font-weight: 800;
+}
+
+.now-pill.all-done {
+  background: #fff3e5;
+  color: #b85a17;
+}
+
+.now-done {
   font-weight: 800;
 }
 
@@ -680,8 +747,8 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 30px;
+  width: 27px;
+  height: 32px;
   margin: 0 2px;
   position: relative;
   top: -2px;
@@ -694,6 +761,7 @@ img {
   font-size: 17px;
   font-weight: 800;
   line-height: 1;
+  overflow: visible;
   cursor: pointer;
   transition:
     background-color 0.15s ease,
@@ -707,16 +775,36 @@ img {
 }
 
 .cut-slot.found {
-  color: #2c8a55;
-  border-bottom: 2.5px solid #7bd3a4;
-  background: var(--green-soft);
+  color: #e53935;
+  border-bottom: 2.5px solid rgba(229, 57, 53, 0.45);
+  background: #fff1f1;
+}
+
+.slash-mark {
+  display: inline-block;
+  font-size: 1.5em;
+  font-weight: 900;
+  line-height: 0.8;
+  color: #e53935;
+  transform-origin: center;
+  text-shadow: 0 1px 0 rgba(229, 57, 53, 0.18);
+  animation: slashPop 0.28s cubic-bezier(0.2, 1.35, 0.4, 1) both;
 }
 
 .cut-slot.wrong {
-  color: #e8836b;
-  border-bottom: 2.5px solid #e8836b;
-  background: #fff1ec;
+  color: #ef4444;
+  border-bottom: 2.5px solid #ef4444;
+  background: #fff1f1;
   animation: shake 0.42s ease;
+}
+
+.wrong-mark {
+  display: inline-block;
+  font-size: 1.25em;
+  font-weight: 900;
+  line-height: 1;
+  color: #ef4444;
+  animation: wrongX 0.45s ease both;
 }
 
 .cut-badge {
@@ -727,12 +815,21 @@ img {
   margin-top: 14px;
   padding: 8px 15px;
   border-radius: 999px;
-  background: var(--green-soft);
-  border: 1.5px solid #a9e5c3;
-  color: var(--green-text);
+  background: #fff1f1;
+  border: 1.5px solid #f6b4b4;
+  color: #c62828;
   font-size: 13.5px;
   font-weight: 800;
   animation: pop-in 0.35s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.badge-slash {
+  display: inline-block;
+  color: #e53935;
+  font-size: 1.35em;
+  font-weight: 900;
+  line-height: 0.8;
+  transform: rotate(-6deg);
 }
 
 .cut-count {
@@ -740,8 +837,15 @@ img {
 }
 
 .cut-count.has-hint {
-  background: #fff3ea;
-  color: #b06a3b;
+  background: #fff1f1;
+  color: #c62828;
+  box-shadow: inset 0 0 0 1.5px #fca5a5;
+}
+
+.count-slash {
+  color: #e53935;
+  font-weight: 900;
+  font-size: 1.1em;
 }
 
 .cut-hint {
@@ -818,6 +922,18 @@ img {
   border: 1.5px solid var(--blue-line);
   font-size: 14.5px;
   font-weight: 800;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.ctrl.next.emphasized {
+  background: #ffe6cf;
+  color: #c25714;
+  border-color: #f5b47b;
+  box-shadow: 0 0 0 3px rgba(245, 180, 123, 0.28);
+  animation: nextPulse 0.9s ease-in-out 2;
 }
 
 /* ---------- 확인 퀴즈 ---------- */
@@ -1164,6 +1280,88 @@ img {
   }
   80% {
     transform: translateX(3px);
+  }
+}
+
+@keyframes slashPop {
+  0% {
+    transform: scale(0.3) rotate(-18deg);
+    opacity: 0.3;
+  }
+  70% {
+    transform: scale(1.18) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes wrongX {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cardWrongShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(-10px);
+  }
+  32% {
+    transform: translateX(10px);
+  }
+  48% {
+    transform: translateX(-7px);
+  }
+  64% {
+    transform: translateX(7px);
+  }
+  80% {
+    transform: translateX(-4px);
+  }
+  92% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes cardWrongFlash {
+  0%,
+  100% {
+    background-color: #fff;
+    border-color: #f2eadd;
+    box-shadow: var(--shadow-card);
+  }
+  12%,
+  68% {
+    background-color: #fff1f1;
+    border-color: #ef4444;
+    box-shadow:
+      0 0 0 3px rgba(239, 68, 68, 0.2),
+      0 10px 26px rgba(239, 68, 68, 0.16);
+  }
+}
+
+@keyframes nextPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(245, 180, 123, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(245, 180, 123, 0.36);
   }
 }
 
